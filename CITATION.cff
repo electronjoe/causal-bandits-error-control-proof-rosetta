@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this Proof Atlas formalization or audit in your work, please cite both this repository and the underlying manuscript."
+title: "Proof Atlas: Asymmetric Graph Error Control with Low Complexity in Causal Bandits"
+type: software
+license: MIT
+repository-code: "https://github.com/electronjoe/causal_bandits_error_control_proof_atlas"
+url: "https://electronjoe.github.io/causal_bandits_error_control_proof_atlas/"
+date-released: "2026-12-03"
+authors:
+  - name: "Proof Atlas Contributors"
+preferred-citation:
+  type: article
+  title: "Asymmetric Graph Error Control with Low Complexity in Causal Bandits"
+  authors:
+    - family-names: "Peng"
+      given-names: "Chen"
+    - family-names: "Zhang"
+      given-names: "Di"
+    - family-names: "Mitra"
+      given-names: "Urbashi"
+  year: 2025
+  identifiers:
+    - type: other
+      value: "arXiv:2408.11240v2"
+  url: "https://arxiv.org/abs/2408.11240v2"
