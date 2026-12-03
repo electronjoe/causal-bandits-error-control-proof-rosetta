@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "title": "Asymmetric Graph Error Control with Low Complexity in Causal Bandits",
+  "authors": [
+    "Chen Peng",
+    "Di Zhang",
+    "Urbashi Mitra"
+  ],
+  "citation_details": "26 Jun 2025 (arXiv:2408.11240v2; revised from Aug 2024)",
+  "edition": "arXiv:2408.11240v2",
+  "revision": "2408.11240v2",
+  "publication": "https://arxiv.org/abs/2408.11240v2",
+  "paper_overview": "This paper studies causal bandits with soft interventions on an unknown linear structural equation model (LinSEM) DAG. It introduces Causal Sub-graph Learning (CSL), which learns incoming-edge sub-graphs using an edge-weighted mutual information criterion designed to suppress false-negative edge rejections, and couples it with an upper confidence bound intervention strategy (CSL-UCB) and a sub-graph GLR change detector (CSL-UCB-CD). This Proof Atlas inventories and audits all six formal mathematical claims (Propositions 1–3, Lemmas 1–2, and Theorem 1); Algorithms 1 and 2 are pseudocode procedures without formal sample-complexity theorems in the manuscript.",
+  "folio": {
+    "short_title": "Causal Bandits Error Control",
+    "featured_claim": "thm:conf_bound",
+    "blurb": "Incoming-edge DAG decomposition, mutual-information error splitting, asymmetric OLS bias analysis, and spectral/reward concentration bounds for linear causal bandits.",
+    "figure": {
+      "path": "assets/fig1-causal-graph.png",
+      "alt": "Five-node causal DAG with colored incoming-edge sub-graphs, edge weights, exogenous noise arrows, and parent/ancestor table",
+      "caption": "Figure 1 (p. 3): Five-node causal DAG illustrating incoming-edge sub-graph decomposition and parent/ancestor sets.",
+      "page": 3
+    }
+  },
+  "tex": [
+    {
+      "path": "manuscript/tex/journal.tex",
+      "sha256": "87cd043cb60afc85728ed6ade6bdd7dd3ea991c3286723d1fcc59e5148e25def"
+    }
+  ],
+  "pdf": {
+    "path": "manuscript/paper.pdf",
+    "sha256": "ea9cf10acee1e77278e014732f984935b32561ab20359308b98b3e2b372ea8af"
+  },
+  "source_archive": {
+    "path": "manuscript/submission.source",
+    "sha256": "87199510236ad37dee11b01595c34035bebe8191b0dfa89c6eceb6fb871c99d0"
+  },
+  "environments": [
+    "claim",
+    "conjecture",
+    "corollary",
+    "lemma",
+    "prop",
+    "proposition",
+    "theorem"
+  ],
+  "claim_order": [
+    "prop:decompose",
+    "prop:I_decomp",
+    "prop:graph_error",
+    "lem:moment_bound",
+    "lem:sv_bound",
+    "thm:conf_bound"
+  ],
+  "proof_work": {
+    "mode": "paper",
+    "profile": "quick"
+  },
+  "witness_search": "skip",
+  "hosting": {
+    "decision": "github",
+    "repository": "https://github.com/electronjoe/causal_bandits_error_control_proof_atlas",
+    "visibility": "public",
+    "site": "https://electronjoe.github.io/causal_bandits_error_control_proof_atlas/",
+    "lean_ci": "enabled",
+    "lean_ci_level": "paranoid"
+  },
+  "reader": "reader.json",
+  "work": {
+    "prop:decompose": {
+      "status": "closed",
+      "basis": "aligned",
+      "summary": "Uniquely decomposes any finite DAG on Fin N into incoming-edge sub-graphs ({i}, {(k, i) ∈ E}).",
+      "step": "Assembling and auditing Proof of Proposition 1.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:29:33Z",
+      "lean": "lean/Proofs/PropDecompose.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-prop-decompose.json",
+        "package": "lean",
+        "expected": "Statements.PropDecompose.Statement"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.PropDecompose",
+        "declaration": "Proofs.PropDecompose.prop_decompose",
+        "expected": "Statements.PropDecompose.Statement",
+        "assumes": [],
+        "name": "prop_decompose",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.PropDecompose"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.PropDecompose.Statement",
+        "declaration": "Assembly.prop_decompose",
+        "audit": "evidence/assembly-prop_decompose.json",
+        "correspondence": "Assembled proof for prop:decompose."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+        "lean/Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+        "lean/Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+        "lean/Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+        "lean/Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+        "lean/Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+        "lean/Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+        "lean/Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+        "lean/Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+        "lean/Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+        "lean/Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+        "lean/Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+        "lean/Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+        "lean/Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+        "lean/Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+        "lean/Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+        "lean/Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+        "lean/lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+        "lean/lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for prop:decompose.",
+      "run_log": "evidence/assembly-prop_decompose.log"
+    },
+    "prop:I_decomp": {
+      "status": "closed",
+      "basis": "paper",
+      "summary": "Proves Appendix A density-integral factorization under joint block independence (Z1, Z3) ⊥ (Z2, Z4) and the Proposition 2 mutual-information upper bound; formalizes a counterexample to the manuscript's weaker pairwise-independence hypothesis.",
+      "step": "Assembling and auditing Proof of Proposition 2.",
+      "next": "Run blind correspondence comparison and log manuscript edit for Appendix A.",
+      "updated": "2026-12-03T23:29:33Z",
+      "lean": "lean/Proofs/PropIDecomp.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-prop-I-decomp.json",
+        "package": "lean",
+        "expected": "Statements.PropIDecomp.Statement"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.PropIDecomp",
+        "declaration": "Proofs.PropIDecomp.prop_I_decomp",
+        "expected": "Statements.PropIDecomp.Statement",
+        "assumes": [],
+        "name": "prop_I_decomp",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.PropIDecomp"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.PropIDecomp.Statement",
+        "declaration": "Assembly.prop_I_decomp",
+        "audit": "evidence/assembly-prop_I_decomp.json",
+        "correspondence": "Assembled proof for prop:I_decomp."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+        "lean/Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+        "lean/Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+        "lean/Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+        "lean/Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+        "lean/Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+        "lean/Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+        "lean/Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+        "lean/Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+        "lean/Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+        "lean/Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+        "lean/Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+        "lean/Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+        "lean/Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+        "lean/Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+        "lean/Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+        "lean/Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+        "lean/lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+        "lean/lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for prop:I_decomp.",
+      "run_log": "evidence/assembly-prop_I_decomp.log"
+    },
+    "prop:graph_error": {
+      "status": "closed",
+      "basis": "aligned",
+      "summary": "Proves conditional unbiasedness under false-positive-only errors and the exact omitted-variable bias formula under false-negative-only errors for OLS/MMSE weight estimation.",
+      "step": "Assembling and auditing Proof of Proposition 3.",
+      "next": "Run blind correspondence comparison.",
+      "updated": "2026-12-03T23:29:33Z",
+      "lean": "lean/Proofs/PropGraphError.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-prop-graph-error.json",
+        "package": "lean",
+        "expected": "Statements.PropGraphError.Statement"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.PropGraphError",
+        "declaration": "Proofs.PropGraphError.prop_graph_error",
+        "expected": "Statements.PropGraphError.Statement",
+        "assumes": [],
+        "name": "prop_graph_error",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.PropGraphError"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.PropGraphError.Statement",
+        "declaration": "Assembly.prop_graph_error",
+        "audit": "evidence/assembly-prop_graph_error.json",
+        "correspondence": "Assembled proof for prop:graph_error."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+        "lean/Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+        "lean/Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+        "lean/Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+        "lean/Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+        "lean/Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+        "lean/Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+        "lean/Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+        "lean/Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+        "lean/Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+        "lean/Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+        "lean/Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+        "lean/Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+        "lean/Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+        "lean/Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+        "lean/Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+        "lean/Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+        "lean/lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+        "lean/lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for prop:graph_error.",
+      "run_log": "evidence/assembly-prop_graph_error.log"
+    },
+    "lem:moment_bound": {
+      "status": "closed",
+      "basis": "aligned",
+      "summary": "Proves the m-th Euclidean-norm moment bound (m >= 2) via orthogonal diagonalization (repaired for singular PSD covariance without inverting Λ_i), Jensen's inequality, Gamma-ratio identity, and factorial product bound.",
+      "step": "Assembling and auditing Proof of Lemma 1.",
+      "next": "Run blind correspondence comparison and log manuscript edit for Appendix C.",
+      "updated": "2026-12-03T23:29:33Z",
+      "lean": "lean/Proofs/LemMomentBound.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-lem-moment-bound.json",
+        "package": "lean",
+        "expected": "Statements.LemMomentBound.Statement"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.LemMomentBound",
+        "declaration": "Proofs.LemMomentBound.lem_moment_bound",
+        "expected": "Statements.LemMomentBound.Statement",
+        "assumes": [],
+        "name": "lem_moment_bound",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.LemMomentBound"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.LemMomentBound.Statement",
+        "declaration": "Assembly.lem_moment_bound",
+        "audit": "evidence/assembly-lem_moment_bound.json",
+        "correspondence": "Assembled proof for lem:moment_bound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+        "lean/Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+        "lean/Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+        "lean/Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+        "lean/Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+        "lean/Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+        "lean/Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+        "lean/Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+        "lean/Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+        "lean/Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+        "lean/Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+        "lean/Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+        "lean/Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+        "lean/Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+        "lean/Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+        "lean/Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+        "lean/Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+        "lean/lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+        "lean/lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for lem:moment_bound.",
+      "run_log": "evidence/assembly-lem_moment_bound.log"
+    },
+    "lem:sv_bound": {
+      "status": "conditional",
+      "basis": "paper",
+      "summary": "Proves the repaired singular-value concentration bound (with explicit column-dilation independence and Gaussian-regime constraint) via Hermitian dilation algebra, spectral preservation, and Lemma 1, conditional on Tropp's sub-exponential matrix Bernstein inequality; also proves a formal counterexample showing the dropped regime constraint fails at N=1, δ=1/2.",
+      "step": "Assembling and auditing conditional Proof of Lemma 2.",
+      "next": "Run blind correspondence comparison and log manuscript edits for Lemma 2 & Appendix D.",
+      "updated": "2026-12-03T23:29:33Z",
+      "lean": "lean/Proofs/LemSvBound.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-lem-sv-bound.json",
+        "package": "lean",
+        "expected": "Statements.LemSvBound.Statement"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.LemSvBound",
+        "declaration": "Proofs.LemSvBound.lem_sv_bound",
+        "expected": "Statements.LemSvBound.Statement",
+        "assumes": [
+          "lem:moment_bound",
+          "Statements.MatrixBernstein.TroppSubExpBernstein"
+        ],
+        "name": "lem_sv_bound",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.LemSvBound",
+          "Statements.MatrixBernstein"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.LemSvBound.Statement",
+        "declaration": "Assembly.lem_sv_bound",
+        "audit": "evidence/assembly-lem_sv_bound.json",
+        "correspondence": "Assembled proof for lem:sv_bound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+        "lean/Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+        "lean/Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+        "lean/Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+        "lean/Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+        "lean/Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+        "lean/Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+        "lean/Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+        "lean/Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+        "lean/Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+        "lean/Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+        "lean/Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+        "lean/Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+        "lean/Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+        "lean/Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+        "lean/Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+        "lean/Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+        "lean/lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+        "lean/lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for lem:sv_bound.",
+      "run_log": "evidence/assembly-lem_sv_bound.log",
+      "assumes": [
+        "Statements.MatrixBernstein.TroppSubExpBernstein"
+      ]
+    },
+    "thm:conf_bound": {
+      "status": "conditional",
+      "basis": "aligned",
+      "summary": "Proves the repaired expected-reward error bound by combining the deterministic Woodbury/resolvent perturbation bound and Cauchy-Schwarz/spectral-norm estimate with Lemma 2, conditional transitively on Tropp's matrix Bernstein inequality.",
+      "step": "Assembling and auditing conditional Proof of Theorem 1.",
+      "next": "Run blind correspondence comparison and log manuscript edit for Theorem 1.",
+      "updated": "2026-12-03T23:29:33Z",
+      "lean": "lean/Proofs/ThmConfBound.lean",
+      "statement_check": {
+        "audit": "evidence/stmt-thm-conf-bound.json",
+        "package": "lean",
+        "expected": "Statements.ThmConfBound.Statement"
+      },
+      "assembly": {
+        "package": "lean",
+        "module": "Proofs.ThmConfBound",
+        "declaration": "Proofs.ThmConfBound.thm_conf_bound",
+        "expected": "Statements.ThmConfBound.Statement",
+        "assumes": [
+          "lem:sv_bound"
+        ],
+        "name": "thm_conf_bound",
+        "statements": [
+          "Statements"
+        ],
+        "routine": [
+          "Routine"
+        ],
+        "statement_modules": [
+          "Statements.ThmConfBound",
+          "Statements.MatrixBernstein"
+        ]
+      },
+      "closure": {
+        "package": "lean",
+        "expected": "Statements.ThmConfBound.Statement",
+        "declaration": "Assembly.thm_conf_bound",
+        "audit": "evidence/assembly-thm_conf_bound.json",
+        "correspondence": "Assembled proof for thm:conf_bound."
+      },
+      "checked_inputs": {
+        "lean/Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+        "lean/AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+        "lean/Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+        "lean/Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+        "lean/Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+        "lean/Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+        "lean/Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+        "lean/Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+        "lean/Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+        "lean/Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+        "lean/Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+        "lean/Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+        "lean/Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+        "lean/Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+        "lean/Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+        "lean/Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+        "lean/Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+        "lean/Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+        "lean/Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+        "lean/lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+        "lean/lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+        "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      },
+      "scope": "Assembled proof for thm:conf_bound.",
+      "run_log": "evidence/assembly-thm_conf_bound.log",
+      "assumes": [
+        "Statements.MatrixBernstein.TroppSubExpBernstein"
+      ]
+    }
+  },
+  "environment_kinds": {
+    "prop": "proposition"
+  }
+}

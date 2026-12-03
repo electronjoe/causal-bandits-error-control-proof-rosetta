@@ -1,0 +1,496 @@
+{
+  "declaration": "Assembly.thm_conf_bound",
+  "contract": "AssemblyContract.lean",
+  "expected": "Statements.ThmConfBound.Statement",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Assembly"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Assembly.lean": "bec375eb43e6c478e77c2e6b8328be90f89ab73938fc651e79cc0ffad1722d4e",
+    "AssemblyContract.lean": "9763f84d3a80489d6917e7e98c66e1555a95b102c76da3b3494f8aa03adfbdb4",
+    "Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+    "Proofs/LemMomentBound.lean": "daa51d40250cc3126a6b736bdf13804cc9ccd420895e6b6564ea2ece7ce04e56",
+    "Proofs/LemSvBound.lean": "e06490ff79958110d2e4cf1d1fa66de29a0e75b0f98c6381ded4206ffdc92159",
+    "Proofs/PropDecompose.lean": "30e53ee4515c40d66759014ad732e22f71d47a0f597137882ca15211d6113fe0",
+    "Proofs/PropGraphError.lean": "90266ad34d00814fc9347807c8acb02a393d9556f08ccb71d07064a0f5d22626",
+    "Proofs/PropIDecomp.lean": "b065dcbf97553b05a7dbb5e5ed1483e46c2e1eb770f737d1f774f37899a41ae0",
+    "Proofs/ThmConfBound.lean": "a9bd197ec5c386a9aa28228e6f9752fa9d780cefebbbd2e88d6128ee9ccc0bb2",
+    "Routine/GammaFactorial.lean": "007a655f0ab6414f9e428dca12cf02588441e70b608d7ac804e0cfbce4fde5a0",
+    "Routine/MatrixAlgebra.lean": "6d8038214fb2c000c13ac454f3a4925eb9c7082d1494a36ede4b5fefac4f6dba",
+    "Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+    "Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+    "Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+    "Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+    "Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+    "Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+    "Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+    "Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+    "lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+    "lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 1300,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Assembly.thm_conf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "assumes": [
+    "Statements.MatrixBernstein.TroppSubExpBernstein"
+  ],
+  "routine": [
+    "Routine.GammaFactorial",
+    "Routine.MatrixAlgebra"
+  ],
+  "used_local_theorems": [
+    "Assembly.lem_moment_bound",
+    "Assembly.lem_sv_bound",
+    "Proofs.LemMomentBound.lem_moment_bound",
+    "Proofs.LemSvBound.bilinear_bddAbove",
+    "Proofs.LemSvBound.colDilation_cube",
+    "Proofs.LemSvBound.colDilation_cube._simp_1_5",
+    "Proofs.LemSvBound.colDilation_loewner_one",
+    "Proofs.LemSvBound.colDilation_loewner_one._simp_1_5",
+    "Proofs.LemSvBound.colDilation_loewner_two",
+    "Proofs.LemSvBound.colDilation_loewner_two._simp_1_3",
+    "Proofs.LemSvBound.colDilation_pow_loewner",
+    "Proofs.LemSvBound.colDilation_sq",
+    "Proofs.LemSvBound.colDilation_transpose",
+    "Proofs.LemSvBound.hermitianDilation_eq_sum_colDilation",
+    "Proofs.LemSvBound.hermitianDilation_quad",
+    "Proofs.LemSvBound.lambdaMax_hermitianDilation_eq_sigmaMax",
+    "Proofs.LemSvBound.lambdaMax_hermitianDilation_eq_sigmaMax._simp_1_3",
+    "Proofs.LemSvBound.lem_sv_bound",
+    "Proofs.LemSvBound.lem_sv_bound._simp_1_1",
+    "Proofs.LemSvBound.sigmaMax_nonneg",
+    "Proofs.ThmConfBound.abs_dot_mulVec_le_sigmaMax",
+    "Proofs.ThmConfBound.abs_dot_mulVec_le_sigmaMax._simp_1_3",
+    "Proofs.ThmConfBound.deterministic_reward_bound",
+    "Proofs.ThmConfBound.thm_conf_bound",
+    "Routine.GammaFactorial.gamma_ratio_eq_prod",
+    "Routine.GammaFactorial.prod_le_factorial_sq_bound",
+    "Routine.GammaFactorial.sq_integral_le_integral_sq",
+    "Routine.GammaFactorial.term_div_sq_le",
+    "Routine.MatrixAlgebra.abs_dot_le_sqrt_mul",
+    "Routine.MatrixAlgebra.cauchy_schwarz_dot",
+    "Routine.MatrixAlgebra.delta_mu_identity",
+    "Routine.MatrixAlgebra.delta_mu_identity._abel_1_1",
+    "Routine.MatrixAlgebra.inv_col_normSq_pos",
+    "Routine.MatrixAlgebra.ortho_mulVec_normSq",
+    "_private.Proofs.ThmConfBound.0.Proofs.ThmConfBound.bilinear_bddAbove"
+  ],
+  "used_local_statements": [
+    "Statements.IndepMatFamily",
+    "Statements.LemMomentBound.IsSpectralGaussianCol",
+    "Statements.LemMomentBound.Statement",
+    "Statements.LemSvBound.Statement",
+    "Statements.LemSvBound.SvBoundHypotheses",
+    "Statements.MatrixBernstein.TroppSubExpBernstein",
+    "Statements.loewnerLe"
+  ],
+  "reachable_local_defs": 19,
+  "reachable_local_theorems": 35,
+  "statement": {
+    "expected": "Statements.ThmConfBound.Statement",
+    "sha256": "99be98f1a515d0260d548d85ace2476c83e598d14d5835bfc8c459c7e11ff94b",
+    "constants": [
+      {
+        "name": "Statements.IndepMatFamily",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          48,
+          51
+        ],
+        "sha256": "ef0e4eee873c47a3ed17a9679c28eae418d51907d86d2a1450db30c227c82cbb",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 : Type u_1} \u2192\n  [inst : MeasurableSpace \u03a9] \u2192\n    {\u03b9 : Type u_2} \u2192 {\u03ba : Type u_3} \u2192 (\u03b9 \u2192 \u03a9 \u2192 Matrix \u03ba \u03ba Real) \u2192 MeasureTheory.Measure \u03a9 \u2192 Prop := fun {\u03a9} [MeasurableSpace \u03a9] {\u03b9} {\u03ba} H \u03bc => ProbabilityTheory.iIndepFun (fun i \u03c9 rc => H i \u03c9 rc.1 rc.2) \u03bc"
+      },
+      {
+        "name": "Statements.LemMomentBound.IsSpectralGaussianCol",
+        "file": "Statements/LemMomentBound.lean",
+        "lines": [
+          9,
+          24
+        ],
+        "sha256": "dda66d7466a54a0fc18e35f12cee351921b2f2bbf1bacdc5491603c3f2c5fc87",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 : Type} \u2192 [inst : MeasurableSpace \u03a9] \u2192 {N : Nat} \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Fin N \u2192 Real) \u2192 Real \u2192 Prop := fun {\u03a9} [MeasurableSpace \u03a9] {N} \u03bc v lamMax =>\n  And (LE.le 0 lamMax)\n    (Exists fun Q =>\n      Exists fun d =>\n        Exists fun Z =>\n          And (Eq (HMul.hMul Q.transpose Q) 1)\n            (And (\u2200 (k : Fin N), And (LE.le 0 (d k)) (LE.le (d k) lamMax))\n              (And (\u2200 (\u03c9 : \u03a9), Eq (v \u03c9) (Q.mulVec fun k => HMul.hMul (d k).sqrt (Z \u03c9 k)))\n                (\u2200 (m : Nat),\n                  LE.le 2 m \u2192\n                    And (MeasureTheory.Integrable (fun \u03c9 => HPow.hPow (Statements.vecNorm (v \u03c9)) m) \u03bc)\n                      (And (MeasureTheory.Integrable (fun \u03c9 => HPow.hPow (Statements.vecNormSq (v \u03c9)) m) \u03bc)\n                        (And (MeasureTheory.Integrable (fun \u03c9 => HPow.hPow (Statements.vecNormSq (Z \u03c9)) m) \u03bc)\n                          (Eq (MeasureTheory.integral \u03bc fun \u03c9 => HPow.hPow (Statements.vecNormSq (Z \u03c9)) m)\n                            (HDiv.hDiv (HMul.hMul (HPow.hPow 2 m) (Real.Gamma (HAdd.hAdd (\u2191m) (HDiv.hDiv (\u2191N) 2))))\n                              (Real.Gamma (HDiv.hDiv (\u2191N) 2))))))))))"
+      },
+      {
+        "name": "Statements.LemMomentBound.IsSpectralGaussianCol._proof_1",
+        "file": "Statements/LemMomentBound.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.LemSvBound.SvBoundHypotheses",
+        "file": "Statements/LemSvBound.lean",
+        "lines": [
+          8,
+          30
+        ],
+        "sha256": "59ce3376f59fb7e53f88eccb7f14f978841071ab8d29f4ed957da1e257cb8733",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03a9 : Type} \u2192\n  [inst : MeasurableSpace \u03a9] \u2192\n    {N : Nat} \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Matrix (Fin N) (Fin N) Real) \u2192 (Fin N \u2192 Real) \u2192 Real \u2192 Real \u2192 Prop := fun {\u03a9} [MeasurableSpace \u03a9] {N} \u03bc \u0394B lamMax lamMaxAll \u03b4 =>\n  And (LE.le 1 N)\n    (And (LT.lt 0 \u03b4)\n      (And (LE.le \u03b4 (HMul.hMul 2 \u2191N))\n        (And (LT.lt 0 lamMaxAll)\n          (And (\u2200 (i : Fin N), LE.le (lamMax i) lamMaxAll)\n            (And (LT.lt 0 (Finset.univ.sum fun i => lamMax i))\n              (And (\u2200 (i : Fin N), Statements.LemMomentBound.IsSpectralGaussianCol \u03bc (fun \u03c9 r => \u0394B \u03c9 r i) (lamMax i))\n                (And (Statements.IndepMatFamily (fun i \u03c9 => Statements.colDilation (\u0394B \u03c9) i) \u03bc)\n                  (And (\u2200 (i : Fin N), Eq (Statements.matExp \u03bc fun \u03c9 => Statements.colDilation (\u0394B \u03c9) i) 0)\n                    (And\n                      (\u2200 (i : Fin N) (m : Nat) (r c : Sum (Fin N) (Fin N)),\n                        LE.le 2 m \u2192\n                          MeasureTheory.Integrable (fun \u03c9 => HPow.hPow (Statements.colDilation (\u0394B \u03c9) i) m r c) \u03bc)\n                      (LE.le (Statements.svRadius N \u03b4 (Finset.univ.sum fun i => lamMax i))\n                        (HMul.hMul (HDiv.hDiv (HMul.hMul 4 \u2191N) lamMaxAll).sqrt\n                          (Finset.univ.sum fun i => lamMax i))))))))))))"
+      },
+      {
+        "name": "Statements.LemSvBound.SvBoundHypotheses._proof_1",
+        "file": "Statements/LemSvBound.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.LemSvBound.SvBoundHypotheses._proof_2",
+        "file": "Statements/LemSvBound.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.ThmConfBound.Statement",
+        "file": "Statements/ThmConfBound.lean",
+        "lines": [
+          10,
+          32
+        ],
+        "sha256": "d30d4763258beb7f99bdcfbb2d389eda2acfe37c5ac5050e2668aab8aafc47e1",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {\u03a9 : Type} [inst : MeasurableSpace \u03a9] (N : Nat) (hN : LE.le 1 N) (\u03bc : MeasureTheory.Measure \u03a9)\n  [MeasureTheory.IsProbabilityMeasure \u03bc] (B : Matrix (Fin N) (Fin N) Real) (B_hat : \u03a9 \u2192 Matrix (Fin N) (Fin N) Real)\n  (\u03bd \u03bc_a : Fin N \u2192 Real) (\u03bc_hat : \u03a9 \u2192 Fin N \u2192 Real) (lamMax : Fin N \u2192 Real) (lamMaxAll \u03b4 : Real),\n  IsUnit (HSub.hSub 1 B) \u2192\n    (\u2200 (\u03c9 : \u03a9), IsUnit (HSub.hSub 1 (B_hat \u03c9))) \u2192\n      Eq ((HSub.hSub 1 B).transpose.mulVec \u03bc_a) \u03bd \u2192\n        (\u2200 (\u03c9 : \u03a9), Eq ((HSub.hSub 1 (B_hat \u03c9)).transpose.mulVec (\u03bc_hat \u03c9)) \u03bd) \u2192\n          Ne \u03bc_a 0 \u2192\n            Statements.LemSvBound.SvBoundHypotheses \u03bc (fun \u03c9 => HSub.hSub (B_hat \u03c9) B) lamMax lamMaxAll \u03b4 \u2192\n              have lastIdx := \u27e8HSub.hSub N 1, \u22ef\u27e9;\n              have invEstColN := fun \u03c9 r => Inv.inv (HSub.hSub 1 (B_hat \u03c9)) r lastIdx;\n              have \u0394\u03bc := fun \u03c9 => HSub.hSub (\u03bc_hat \u03c9) \u03bc_a;\n              LE.le\n                (\u03bc\n                  (Set.ofPred fun \u03c9 =>\n                    LE.le (Statements.rewardRadius (invEstColN \u03c9) \u03bc_a \u03b4 (Finset.univ.sum fun i => lamMax i))\n                      (abs (\u0394\u03bc \u03c9 lastIdx))))\n                (ENNReal.ofReal \u03b4)"
+      },
+      {
+        "name": "Statements.ThmConfBound.Statement._proof_2",
+        "file": "Statements/ThmConfBound.lean",
+        "lines": null,
+        "sha256": "9e5667c3cce9ec4a7a7927dae400d16ba82b95611c7f681b4abdd32697d65b96",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 (N : Nat), LE.le 1 N \u2192 LT.lt (HSub.hSub N 1) N"
+      },
+      {
+        "name": "Statements.colDilation",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          29,
+          32
+        ],
+        "sha256": "7fdb2c45647a5a3fee862f712d07206ff05230e6158cdacaf0b3a9c785040afd",
+        "noncomputable": false,
+        "pp_no_notation": "{N : Nat} \u2192 Matrix (Fin N) (Fin N) Real \u2192 Fin N \u2192 Matrix (Sum (Fin N) (Fin N)) (Sum (Fin N) (Fin N)) Real := fun {N} M i => Statements.hermitianDilation (Statements.colMatrix M i)"
+      },
+      {
+        "name": "Statements.colMatrix",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          19,
+          22
+        ],
+        "sha256": "d8779d69298c46abb1c729d63b022cdadf7458ef8870ab4cc96cd2d018c32a43",
+        "noncomputable": false,
+        "pp_no_notation": "{N : Nat} \u2192 Matrix (Fin N) (Fin N) Real \u2192 Fin N \u2192 Matrix (Fin N) (Fin N) Real := fun {N} M i r c => ite (Eq c i) (M r i) 0"
+      },
+      {
+        "name": "Statements.hermitianDilation",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          24,
+          27
+        ],
+        "sha256": "dafbfbbbc57af9420c22d5c821544b7bcc1f79548ea6c00f3ef334d5ab8d258e",
+        "noncomputable": false,
+        "pp_no_notation": "{N : Nat} \u2192 Matrix (Fin N) (Fin N) Real \u2192 Matrix (Sum (Fin N) (Fin N)) (Sum (Fin N) (Fin N)) Real := fun {N} M => Matrix.fromBlocks 0 M M.transpose 0"
+      },
+      {
+        "name": "Statements.matExp",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          43,
+          46
+        ],
+        "sha256": "7535a368fff70f52514e147e389879b3e2635256e56a059a070156864917803e",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03a9 : Type u_1} \u2192\n  [inst : MeasurableSpace \u03a9] \u2192 {\u03b9 : Type u_2} \u2192 MeasureTheory.Measure \u03a9 \u2192 (\u03a9 \u2192 Matrix \u03b9 \u03b9 Real) \u2192 Matrix \u03b9 \u03b9 Real := fun {\u03a9} [MeasurableSpace \u03a9] {\u03b9} \u03bc X r c => MeasureTheory.integral \u03bc fun \u03c9 => X \u03c9 r c"
+      },
+      {
+        "name": "Statements.rewardRadius",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          58,
+          61
+        ],
+        "sha256": "f68b49b9709573e93b57dbbfabd849b117994f31ae07fddc67342c4a66b8944f",
+        "noncomputable": true,
+        "pp_no_notation": "{N : Nat} \u2192 (Fin N \u2192 Real) \u2192 (Fin N \u2192 Real) \u2192 Real \u2192 Real \u2192 Real := fun {N} invEstColN muA \u03b4 lamSum =>\n  HMul.hMul (HMul.hMul (Statements.svRadius N \u03b4 lamSum) (Statements.vecNorm invEstColN)) (Statements.vecNorm muA)"
+      },
+      {
+        "name": "Statements.svRadius",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          53,
+          56
+        ],
+        "sha256": "1fc1abac7efbf34727fc65473e91d166c733f8997a396a8577c770a286b37abd",
+        "noncomputable": true,
+        "pp_no_notation": "Nat \u2192 Real \u2192 Real \u2192 Real := fun N \u03b4 lamSum =>\n  HMul.hMul (HMul.hMul 2 (HPow.hPow (HAdd.hAdd (HPow.hPow (\u2191N) 2) (HMul.hMul 2 \u2191N)) (1 / 4)))\n    (HMul.hMul (Real.log (HDiv.hDiv (HMul.hMul 2 \u2191N) \u03b4)) lamSum).sqrt"
+      },
+      {
+        "name": "Statements.svRadius._proof_1",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.svRadius._proof_2",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "Statements.vecNorm",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          11,
+          13
+        ],
+        "sha256": "f5974b1448daca57b1fcfb6294b945b655a986d28d68e29ee7341b4867abd3fd",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real := fun {\u03b9} [Fintype \u03b9] v => (Statements.vecNormSq v).sqrt"
+      },
+      {
+        "name": "Statements.vecNormSq",
+        "file": "Statements/MatrixDefs.lean",
+        "lines": [
+          7,
+          9
+        ],
+        "sha256": "c2b921ffcdd81a29cab440d5ed4676a22193b22638b9a2fc059e2dc27ae6d081",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real := fun {\u03b9} [Fintype \u03b9] v => Finset.univ.sum fun i => HPow.hPow (v i) 2"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "Statements.LemMomentBound.IsSpectralGaussianCol",
+      "file": "Statements/LemMomentBound.lean",
+      "lines": [
+        9,
+        24
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.LemMomentBound.IsSpectralGaussianCol",
+      "file": "Statements/LemMomentBound.lean",
+      "lines": [
+        9,
+        24
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.LemMomentBound.IsSpectralGaussianCol",
+      "file": "Statements/LemMomentBound.lean",
+      "lines": [
+        9,
+        24
+      ],
+      "construct": "Real.sqrt"
+    },
+    {
+      "constant": "Statements.LemSvBound.SvBoundHypotheses",
+      "file": "Statements/LemSvBound.lean",
+      "lines": [
+        8,
+        30
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.LemSvBound.SvBoundHypotheses",
+      "file": "Statements/LemSvBound.lean",
+      "lines": [
+        8,
+        30
+      ],
+      "construct": "Real.sqrt"
+    },
+    {
+      "constant": "Statements.ThmConfBound.Statement",
+      "file": "Statements/ThmConfBound.lean",
+      "lines": [
+        10,
+        32
+      ],
+      "construct": "ENNReal.ofReal"
+    },
+    {
+      "constant": "Statements.ThmConfBound.Statement",
+      "file": "Statements/ThmConfBound.lean",
+      "lines": [
+        10,
+        32
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "Statements.ThmConfBound.Statement",
+      "file": "Statements/ThmConfBound.lean",
+      "lines": [
+        10,
+        32
+      ],
+      "construct": "Inv.inv",
+      "type": "a bound type"
+    },
+    {
+      "constant": "Statements.ThmConfBound.Statement",
+      "file": "Statements/ThmConfBound.lean",
+      "lines": [
+        10,
+        32
+      ],
+      "construct": "Matrix.inv"
+    },
+    {
+      "constant": "Statements.ThmConfBound.Statement._proof_2",
+      "file": "Statements/ThmConfBound.lean",
+      "lines": null,
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "Statements.matExp",
+      "file": "Statements/MatrixDefs.lean",
+      "lines": [
+        43,
+        46
+      ],
+      "construct": "MeasureTheory.integral"
+    },
+    {
+      "constant": "Statements.svRadius",
+      "file": "Statements/MatrixDefs.lean",
+      "lines": [
+        53,
+        56
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "Statements.svRadius",
+      "file": "Statements/MatrixDefs.lean",
+      "lines": [
+        53,
+        56
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "Statements.svRadius",
+      "file": "Statements/MatrixDefs.lean",
+      "lines": [
+        53,
+        56
+      ],
+      "construct": "Real.sqrt"
+    },
+    {
+      "constant": "Statements.vecNorm",
+      "file": "Statements/MatrixDefs.lean",
+      "lines": [
+        11,
+        13
+      ],
+      "construct": "Real.sqrt"
+    }
+  ]
+}

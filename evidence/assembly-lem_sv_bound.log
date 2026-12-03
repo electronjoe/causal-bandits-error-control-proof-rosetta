@@ -1,0 +1,2 @@
+'Assembly.lem_sv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROOF-ATLAS-DECL-KIND theorem
