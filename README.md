@@ -1,7 +1,7 @@
 # Proof Atlas: *Asymmetric Graph Error Control with Low Complexity in Causal Bandits*
 
 [![Verify Lean claims](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/github-pages.yml/badge.svg)](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/github-pages.yml)
+[![Publish Proof Atlas](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/pages.yml)
 
 **Live Proof Atlas Explorer & Dashboard:** <https://electronjoe.github.io/causal_bandits_error_control_proof_atlas/>
 
