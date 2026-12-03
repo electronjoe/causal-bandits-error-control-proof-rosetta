@@ -1,0 +1,477 @@
+{
+  "prop:decompose": {
+    "paper_reading": "For any finite directed acyclic graph (V, B) on V = {1,...,N} (C1), there exists a unique decomposition into N local incoming-edge sub-graphs G_i = (V_i, B_i) (not vertex-induced, C2) with V_i = {i} and B_i = {(k,i) in B} such that {V_i} partitions V and {B_i} partitions B (C3), and no other family satisfies this defining property (C4).",
+    "lean_reading": "For every N : Nat and finite edge set E : Finset (Fin N x Fin N), if IsDAG E (no nonempty directed cycle via Relation.TransGen), then there exists a unique function G : Fin N -> Finset (Fin N) x Finset (Fin N x Fin N) satisfying IsIncomingDecomposition E G: for all i, (G i).1 = {i} and (G i).2 = E.filter (fun e => e.2 = i), and both vertex and edge families form pairwise disjoint partitions of Finset.univ and E.",
+    "paper_refs": "manuscript/tex/journal.tex L170-L184; paper.pdf p. 4",
+    "lean_refs": "Statements.PropDecompose.Statement, IsDAG, IsIncomingDecomposition (lean/Statements/PropDecompose.lean L6-L29); Assembly.prop_decompose",
+    "result": "match",
+    "analysis": {
+      "summary": "The Lean statement matches Proposition 1 clause for clause: every finite DAG on Fin N admits a unique incoming-edge sub-graph partition.",
+      "cases": [
+        {
+          "case": "C1-C4: Finite DAG incoming-edge partition (existence and uniqueness)",
+          "paper": "Any finite DAG (V, B) on {1,...,N} uniquely decomposes into sub-graphs G_i = ({i}, {(k,i) in B}) partitioning V and B.",
+          "lean": "∀ N E, IsDAG E → ∃! G : Fin N → Finset (Fin N) × Finset (Fin N × Fin N), IsIncomingDecomposition E G.",
+          "why": "Every directed edge (u, v) in E has a unique target v in Fin N, so filtering by e.2 = i uniquely partitions E while {i} uniquely partitions Fin N; N = 0 is also vacously covered.",
+          "kind": "agrees"
+        }
+      ],
+      "scope": "Exact match covering all finite DAGs (including N = 0). No default values or noncomputable constants appear in the statement.",
+      "default_assessments": {},
+      "advice": "Recommend approving Proposition 1 as an exact formal match."
+    },
+    "bindings": {
+      "paper": "2ea14e1b5b7f3e56dca82f450582f033d2cd2f3e601e3eaa60afb056371692ba",
+      "statement": "dee601b286172c560a26b544809070da9f1e1359cd6990a6d295c8ff687941a7",
+      "expected": "Statements.PropDecompose.Statement",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b"
+    }
+  },
+  "prop:I_decomp": {
+    "paper_reading": "For any node i, candidate parent j, intervention a, and step t (C1), under independent exogenous noise epsilon_1,...,epsilon_N (C2), strict ancestors A_i(a_i) not containing i and invertible flow matrices C_a, Chat_a^t (C3) treated as fixed/conditioned (C4), the residual r_i^t(a_i) = Z_1 + Z_2 and node x_j = Z_3 + Z_4 (C5) satisfy I(r_i^t(a_i); x_j) <= I(Z_1; Z_3) + I(Z_2; Z_4) (C6-C7). Appendix A (L622) states the helper inequality under pairwise independence Z_1 perp (Z_2,Z_4) and Z_3 perp (Z_2,Z_4) while L633 factors f(z_1,z_2,z_3,z_4) = f(z_1,z_3)f(z_2,z_4).",
+    "lean_reading": "Conjunction of two propositions: (1) DensityFactorization: for s-finite measures mu_1..mu_4 and strictly positive integrable densities f13, f24 (integrating to 1) and strictly positive f1..f4 with integrable KL terms, the 4-variable product density integral factors as densityMI mu1 mu3 f13 f1 f3 + densityMI mu2 mu4 f24 f2 f4; (2) For any N, i, j, A, C, Chat, nu, eps and abstract functionals MI, MI2 satisfying DPI MI(Z1+Z2; Z3+Z4) <= MI2((Z1,Z2); (Z3,Z4)) and tensorization MI2((Z1,Z2); (Z3,Z4)) = MI(Z1; Z3) + MI(Z2; Z4), the LinSEM sums r_i and x_j satisfy MI r_i x_j <= MI Z1 Z3 + MI Z2 Z4.",
+    "paper_refs": "manuscript/tex/journal.tex L201-L233, Appendix A L616-L646; paper.pdf p. 5, p. 12",
+    "lean_refs": "Statements.PropIDecomp.Statement, DensityFactorization, densityMI (lean/Statements/PropIDecomp.lean L6-L72); Assembly.prop_I_decomp; counterexample Proofs.PropIDecomp.pairwise_indep_counterexample_deterministic",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Appendix A (L622) states pairwise independence Z_1 perp (Z_2,Z_4) and Z_3 perp (Z_2,Z_4) instead of joint independence (Z_1,Z_3) perp (Z_2,Z_4); additionally, Lean separates the concrete density-integral factorization from an abstract DPI/tensorization MI bound rather than connecting both via a measure-theoretic MI definition on Omega.",
+    "actor": "Author",
+    "next": "Author confirms replacing L622 with joint independence (Z_1,Z_3) perp (Z_2,Z_4) (edit-prop-I-decomp-joint-indep) and decides whether the abstract DPI + concrete DensityFactorization split suffices or a unified measure-theoretic KL mutual information on Omega is desired.",
+    "analysis": {
+      "summary": "Lean proves the exact LinSEM residual/node splitting and the Appendix A density-integral factorization under joint block independence (Z_1, Z_3) perp (Z_2, Z_4), exposing that Appendix A L622 states an insufficient pairwise independence condition (refuted by a Lean-checked counterexample), while abstracting DPI and MI tensorization in the second conjunct.",
+      "cases": [
+        {
+          "case": "C1, C5, C7: LinSEM residual/node splitting and MI inequality",
+          "paper": "r_i^t(a_i) = Z_1 + Z_2, x_j = Z_3 + Z_4 across A_i vs A_i^c, yielding I(r_i^t(a_i); x_j) <= I(Z_1; Z_3) + I(Z_2; Z_4).",
+          "lean": "Identical algebraic decomposition of r_i and x_j over A and A^c yielding MI r_i x_j <= MI Z1 Z3 + MI Z2 Z4.",
+          "why": "Finset.sum_add_sum_compl partitions Fin N into A and A^c and ring rearranges r_i into Z_1 + Z_2.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2, C4: Joint block independence vs Appendix A L622 pairwise independence",
+          "paper": "Appendix A L622 states Z_1 perp (Z_2,Z_4) and Z_3 perp (Z_2,Z_4), then L633 writes f(z_1,z_2,z_3,z_4) = f(z_1,z_3)f(z_2,z_4) and treats Chat as fixed.",
+          "lean": "DensityFactorization assumes the factored joint density f13(z_1,z_3)*f24(z_2,z_4) (joint independence (Z_1,Z_3) perp (Z_2,Z_4)) and fixed matrices C, Chat.",
+          "why": "Pairwise independence is false for the helper lemma (counterexample: Z_1, Z_2 i.i.d. uniform on {-1,+1}, Z_4 = 0, Z_3 = Z_1 Z_2 makes Z_3+Z_4 a deterministic function of Z_1+Z_2, formalized in Proofs.PropIDecomp.pairwise_indep_counterexample_deterministic). Joint independence holds in Proposition 2 because (Z_1,Z_3) and (Z_2,Z_4) depend on disjoint exogenous noise blocks.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3, C6: Abstract DPI/tensorization interface and strict density positivity",
+          "paper": "Uses Cover & Thomas DPI and continuous density MI without listing positivity/integrability hypotheses.",
+          "lean": "DensityFactorization assumes strictly positive integrable densities; the second conjunct takes DPI and tensorization on abstract MI/MI2 as explicit hypotheses rather than unifying them with densityMI.",
+          "why": "Quick-mode formalization isolates the concrete Fubini/log density proof (DensityFactorization) and the algebraic LinSEM reduction without building a full Radon-Nikodym MI library.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "The algebraic residual/node splitting and the Appendix A density-integral factorization under joint independence are unconditionally kernel-checked; full measure-theoretic DPI on Omega and conditioning on Chat remain abstracted via the MI/MI2 hypotheses.",
+      "default_assessments": {
+        "ac4108b6907c46287870752215b71095a2146f4c1e93f19623b3aac2065f6920": {
+          "status": "justified",
+          "explanation": "Division in DensityFactorization has denominator (f1 * f2) * (f3 * f4) > 0 guaranteed by the explicit strict positivity hypotheses ∀ x, 0 < f1 x .. 0 < f4 x."
+        },
+        "031e9b3b053069efa8950d8d1dfd8b743c0e9dca1f2fc954a38edf57515b6e39": {
+          "status": "justified",
+          "explanation": "Bochner integrals in DensityFactorization are guarded by explicit MeasureTheory.Integrable hypotheses on f13, f24, and both KL integrands (and their product integrability via Integrable.mul_prod)."
+        },
+        "c1b99a8758634a65633a55c89e4b4c758aea3e78753dd8fbb2c957d9d00161e0": {
+          "status": "justified",
+          "explanation": "Real.log argument in DensityFactorization is strictly positive everywhere by ∀ p, 0 < f13 p, ∀ q, 0 < f24 q, and ∀ x, 0 < f1..f4 x."
+        },
+        "c54a85b06d33a25b5fd38354a59d34d7dca3389de3e8ea1c1f4789bd304a90bf": {
+          "status": "justified",
+          "explanation": "Division inside densityMI is only invoked in DensityFactorization with strictly positive f1, f2, f3, f4."
+        },
+        "0294c3f4cecc6e3b252520740ae02e70c93597ccf4edd5766915a5a27cdb2bf5": {
+          "status": "justified",
+          "explanation": "Bochner integral inside densityMI is guarded by the explicit Integrable hypotheses on both KL integrands in DensityFactorization."
+        },
+        "18515fe110ad02ed9bd932e785076cf2a067a5ecc95671f9f2edabdb38108705": {
+          "status": "justified",
+          "explanation": "Real.log inside densityMI receives strictly positive ratios f13/(f1*f3) and f24/(f2*f4) under the positivity hypotheses."
+        }
+      },
+      "advice": "Accept the proposed manuscript edit fixing Appendix A L622 from pairwise to joint independence (Z_1,Z_3) perp (Z_2,Z_4), and confirm whether the quick-mode split between concrete DensityFactorization and abstract DPI/tensorization matches author intent.",
+      "suggested_feedback": "Replace 'Z_1 perp Z_2, Z_4 and Z_3 perp Z_2, Z_4' in Appendix A (L622) with '(Z_1, Z_3) perp (Z_2, Z_4)', and confirm whether the abstract DPI/tensorization formalization of Proposition 2 is acceptable."
+    },
+    "bindings": {
+      "paper": "c71822ca0cb78ba343d71ae84a24bcd6eeaf7b90b27e4e7e991e2bdb90e35102",
+      "statement": "a4674c3ea020fcea1d2a556378887e1abd348f3dea92b6a1c19b45ffd975d70d",
+      "expected": "Statements.PropIDecomp.Statement",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b"
+    }
+  },
+  "prop:graph_error": {
+    "paper_reading": "For node i, intervention a, and OLS/MMSE weight estimation on declared parents P_hat_i(a_i) (C1-C2), assuming full-rank Gram matrix (C3) and conditional zero-mean noise E[eps_tilde_i | X_{P_hat_i}] = 0 (C4, requiring P_hat_i to exclude i and its descendants): (C5) with only false positives (P_i subseteq P_hat_i), E[B_hat_{i,P_hat_i} | X_{P_hat_i}] = B_{i,P_hat_i}; (C6) with only false negatives (P_hat_i subset P_i), E[B_hat_{i,P_hat_i} | X_{P_hat_i}] = B_{i,P_hat_i} + (X_{P_hat_i} X_{P_hat_i}^T)^{-1} E[X_{P_hat_i} X_{P_i \\ P_hat_i}^T | X_{P_hat_i}] B_{i,P_i \\ P_hat_i}.",
+    "lean_reading": "Conjunction OnlyFalsePositives ∧ OnlyFalseNegatives over any probability space (Omega, mu), finite types Q, R, and sample size t. OnlyFalsePositives takes deterministic X_S : Matrix (Q ⊕ R) (Fin t) R with IsUnit (X_S * X_S^T), b_S = Sum.elim b_Q 0, integrable zero-mean eps_tilde, and proves ∫ b_hat u dmu = b_S u. OnlyFalseNegatives takes deterministic X_Q : Matrix Q (Fin t) R with IsUnit (X_Q * X_Q^T), integrable X_miss and zero-mean eps_tilde, and proves ∫ b_hat q dmu = b_Q q + ((X_Q * X_Q^T)^{-1} *v (crossExp *v b_miss)) q.",
+    "paper_refs": "manuscript/tex/journal.tex L274-L290, Appendix B L648-L676; paper.pdf pp. 5-6, p. 13",
+    "lean_refs": "Statements.PropGraphError.Statement, OnlyFalsePositives, OnlyFalseNegatives (lean/Statements/PropGraphError.lean L8-L53); Assembly.prop_graph_error",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lean makes explicit three hypotheses implicit or inconsistently written in Appendix B: Gram invertibility (IsUnit), centered zero-mean noise in X_i (fixing the uncentered eps_i vs centered eps_tilde_i shift between L652 and L658), and conditioning on fixed design matrices X_S / X_Q (which in the DAG requires excluding node i and its descendants).",
+    "actor": "Author",
+    "next": "Author confirms the explicit Gram invertibility, response centering (edit-prop-graph-error-centering), and conditioned-design representation.",
+    "analysis": {
+      "summary": "Lean unconditionally proves both the false-positive unbiasedness identity and the false-negative omitted-variable bias formula of Proposition 3, making explicit the Gram-matrix invertibility, noise centering, and conditioned-design hypotheses.",
+      "cases": [
+        {
+          "case": "C1, C5: False-positive-only conditional unbiasedness",
+          "paper": "E[B_hat_{i, P_hat_i} | X_{P_hat_i}] = B_{i, P_hat_i} when P_i subseteq P_hat_i.",
+          "lean": "OnlyFalsePositives: ∀ u : Q ⊕ R, ∫ ω, b_hat ω u ∂μ = b_S u with b_S = Sum.elim b_Q 0.",
+          "why": "OLS projection ((X_S X_S^T)^{-1} X_S) X_S^T cancels to I on Q ⊕ R and the zero-mean noise integral vanishes.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C1, C6: False-negative-only omitted-variable bias formula",
+          "paper": "E[B_hat_{i, P_hat_i} | X_{P_hat_i}] = B_{i, P_hat_i} + (X_{P_hat_i} X_{P_hat_i}^T)^{-1} E[X_{P_hat_i} X_{P_i \\ P_hat_i}^T | X_{P_hat_i}] B_{i, P_i \\ P_hat_i}.",
+          "lean": "OnlyFalseNegatives: ∀ q : Q, ∫ ω, b_hat ω q ∂μ = b_Q q + ((X_Q * X_Q^T)^{-1} *v (crossExp *v b_miss)) q.",
+          "why": "Exact componentwise linearity of Bochner expectation pulls deterministic (X_Q X_Q^T)^{-1} and b_miss out of the integral.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C2-C4: Centered response, Gram invertibility, and conditioned design",
+          "paper": "Appendix B L652 writes uncentered eps_i^{1:t} while L658 substitutes zero-mean eps_tilde_i^{1:t}; Gram invertibility and integrability are implicit, and L661 notes P_hat_i must not contain i or descendants.",
+          "lean": "Explicitly assumes centered zero-mean integrable eps_tilde in X_i, IsUnit (X_S * X_S^T) / IsUnit (X_Q * X_Q^T), integrable X_miss, and models conditional expectation given X_S / X_Q via a probability measure mu with fixed design matrices.",
+          "why": "Without subtracting nu_i (or nu_i = 0) the OLS estimator has an extra mean offset, and without Gram invertibility Matrix.inv defaults to 0.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "Unconditionally verified for all finite parent/omitted sets and sample sizes under the explicit Gram invertibility, centering, and integrability conditions.",
+      "default_assessments": {
+        "2e169cd047aebc7755b4941b271f20c028faa4c0ab12bf9774a9205f3fa2d78d": {
+          "status": "justified",
+          "explanation": "Matrix inversion Inv.inv on X_Q * X_Q^T is guarded by the explicit hypothesis IsUnit (X_Q * X_Q^T)."
+        },
+        "001999edfb8bbb7f8af16d7cfe0a01ba69c45fc4968e9ba8f8ee90b8de8fa653": {
+          "status": "justified",
+          "explanation": "Matrix.inv on X_Q * X_Q^T is nonsingular by IsUnit (X_Q * X_Q^T) (via Matrix.isUnit_iff_isUnit_det)."
+        },
+        "ded9e65a9109ce0532469536e59a33285bdcff9ddcd35ba3a31dd5f6d2c74f85": {
+          "status": "justified",
+          "explanation": "All Bochner integrals in OnlyFalseNegatives are guarded by explicit Integrable hypotheses on X_miss and eps_tilde (and finite-sum linearity)."
+        },
+        "52ea27fd052a86db1664f9fbaef360849e5829ae51fcd42fe442c55502e78aac": {
+          "status": "justified",
+          "explanation": "Matrix inversion Inv.inv on X_S * X_S^T is guarded by the explicit hypothesis IsUnit (X_S * X_S^T)."
+        },
+        "6cc6f10022b9e2ed3e2aedabb6d6d4a36c750f29b5668879943c561e6adaacb2": {
+          "status": "justified",
+          "explanation": "Matrix.inv on X_S * X_S^T is nonsingular by IsUnit (X_S * X_S^T)."
+        },
+        "354ef5c30495d4a485dfd4393eab5519e724d9b729572f88e8b0b4aa1918280c": {
+          "status": "justified",
+          "explanation": "All Bochner integrals in OnlyFalsePositives are guarded by explicit Integrable hypotheses on eps_tilde."
+        }
+      },
+      "advice": "Confirm the proposed clarification in Appendix B (edit-prop-graph-error-centering) for centering nu_i and Gram invertibility.",
+      "suggested_feedback": "Clarify in Appendix B (L652-658) that responses are centered by nu_i (so tilde{epsilon}_i enters directly), that the Gram matrix is invertible, and that P_hat_i excludes node i and its descendants."
+    },
+    "bindings": {
+      "paper": "b5043e18437b012ae4bcebfd4bbf16e73d47b30691d9434eeea28d055eed83a3",
+      "statement": "2c9ed17b189593629bcf5cb26dc8d48aaa2fe586f3b55730cf19ea223476378e",
+      "expected": "Statements.PropGraphError.Statement",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b"
+    }
+  },
+  "lem:moment_bound": {
+    "paper_reading": "For N >= 1, integer m >= 2 (C1), weight error column [Delta B_a^t]_i in R^N with symmetric PSD covariance Phi_a^t(i) (C2) following N(0, Phi_a^t(i)) under MMSE estimation without false negatives (C3), E[||[Delta B_a^t]_i||_2^m] <= m! sqrt(4N/(N+2)) * [lambda_max(Phi_a^t(i)) (N+2)/4]^{m/2} (C5). Appendix C L691-695 writes Lambda_i^{-1/2}, implicitly requiring nonsingular covariance (C4), even though |P_hat_i(a_i)| < N makes Phi_a^t(i) singular in any DAG.",
+    "lean_reading": "For any measurable space Omega, N >= 1, m >= 2, probability measure mu, v : Omega -> Fin N -> R, and lamMax : R, assuming IsSpectralGaussianCol mu v lamMax (0 <= lamMax, orthogonal Q with Q^T Q = 1, eigenvalues 0 <= d k <= lamMax, v omega = Q * (sqrt(d k) * Z omega k), integrability, and exact chi-squared moments E[(||Z||_2^2)^m] = 2^m Gamma(m + N/2)/Gamma(N/2)), the m-th moment integral satisfies ∫ ||v||_2^m dmu <= m! * sqrt(4N/(N+2)) * (lamMax * (N+2)/4)^{m/2}.",
+    "paper_refs": "manuscript/tex/journal.tex L340-L351, Appendix C L678-L719; paper.pdf p. 7, p. 13",
+    "lean_refs": "Statements.LemMomentBound.Statement, IsSpectralGaussianCol (lean/Statements/LemMomentBound.lean L9-L38); Assembly.lem_moment_bound",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Lean repairs Appendix C's undefined Lambda_i^{-1/2} on singular DAG covariance matrices by representing v = Q diag(sqrt(d)) Z (valid for any PSD covariance of rank <= N), and packages the chi-squared moment identity E[||Z||_2^{2m}] = 2^m Gamma(m+N/2)/Gamma(N/2) directly inside IsSpectralGaussianCol rather than deriving it from a multivariate Gaussian density.",
+    "actor": "Author",
+    "next": "Author confirms the singular-covariance repair (edit-lem-moment-bound-singular-cov) and whether packaging the standard chi-squared moment formula inside IsSpectralGaussianCol is acceptable for quick-mode verification.",
+    "analysis": {
+      "summary": "Lean unconditionally proves the exact Lemma 1 moment bound (including orthogonal spectral domination, Jensen's inequality, the Gamma-ratio identity, and the factorial product bound) for all singular or nonsingular PSD covariances of rank <= N, while packaging the standard chi-squared moment identity in IsSpectralGaussianCol.",
+      "cases": [
+        {
+          "case": "C1, C2, C5: Exact m-th moment inequality for N >= 1, m >= 2",
+          "paper": "E[||[Delta B_a^t]_i||_2^m] <= m! sqrt(4N/(N+2)) [lambda_max(Phi_a^t(i)) (N+2)/4]^{m/2}.",
+          "lean": "∫ ω, (vecNorm (v ω))^m ∂μ ≤ (m! : ℝ) * √(4N/(N+2)) * (lamMax * ((N+2)/4))^{m/2}.",
+          "why": "Exact formula match proved via Jensen's inequality (sq_integral_le_integral_sq), gamma_ratio_eq_prod, and prod_le_factorial_sq_bound.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3, C4: Singular PSD covariance repair and chi-squared moment packaging",
+          "paper": "Appendix C writes Lambda_i^{-1/2} Q_i^T [Delta B_a^t]_i ~ N(0, I_N), which fails whenever |P_hat_i(a_i)| < N (always true in a DAG because diagonal entry (i,i) is 0).",
+          "lean": "IsSpectralGaussianCol assumes v = Q * diag(sqrt(d)) * Z with 0 <= d k <= lamMax (no inversion of diag(d)) and directly supplies the chi-squared moment identity ∫ (||Z||^2)^m = 2^m Gamma(m+N/2)/Gamma(N/2).",
+          "why": "Avoids the undefined inverse Lambda_i^{-1/2} while preserving the exact Lemma 1 bound for every PSD covariance; deriving the chi-squared moment from Lebesgue Gaussian density is deferred in quick mode.",
+          "kind": "chosen reading",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "Unconditionally verified for all N >= 1, m >= 2, and all PSD covariances (singular or nonsingular) satisfying IsSpectralGaussianCol; the chi-squared moment identity is an explicit model input.",
+      "default_assessments": {
+        "86316fcd2c52b374294c86c2c075af5974e5f1d12a56d531e5e0e8cdd9d40fc5": {
+          "status": "justified",
+          "explanation": "Division by Real.Gamma (N/2) in IsSpectralGaussianCol is nonzero because 1 <= N implies 0 < N/2 and Real.Gamma_pos_of_pos gives 0 < Gamma(N/2)."
+        },
+        "7ab7c3a25da22d607f651a431ab86e3d09cb9a773dd0d452f7ea40cc044417d8": {
+          "status": "justified",
+          "explanation": "Bochner integral of (vecNormSq (Z ω))^m is guarded by the explicit Integrable hypothesis in IsSpectralGaussianCol."
+        },
+        "e8d2911afa0e81d1af71326117f6060b75cd8691c2b6a0231f6a49f3e35e393f": {
+          "status": "justified",
+          "explanation": "Real.sqrt (d k) is guarded by ∀ k, 0 ≤ d k in IsSpectralGaussianCol."
+        },
+        "0dca049bbd50ec02f8b2eccd3a8b3d812dcbf8105fb2b359adeaecba7beea0a2": {
+          "status": "justified",
+          "explanation": "Division by (N + 2) in Statement is strictly positive because 1 <= N."
+        },
+        "0c4d7906b1b91889e015c488c4ee9d4fbd79425915bb4871a6a23d4b19336ad8": {
+          "status": "justified",
+          "explanation": "Bochner integral of (vecNorm (v ω))^m is guarded by the explicit Integrable hypothesis in IsSpectralGaussianCol."
+        },
+        "fddf22512dbc2b9f9a4b939461b0df78f0e9a11d8cb336c304c615e9af72f421": {
+          "status": "justified",
+          "explanation": "Real.sqrt (4*N/(N+2)) has strictly positive argument since 1 <= N."
+        },
+        "e1844b3af56741ce171f99ea198eb9bf34a03ae59afdd8c446afceb5436f7eb8": {
+          "status": "justified",
+          "explanation": "vecNorm applies Real.sqrt to vecNormSq v = ∑ (v i)^2, which is always nonnegative."
+        }
+      },
+      "advice": "Accept the proposed Appendix C edit (edit-lem-moment-bound-singular-cov) replacing Lambda_i^{-1/2} with the PSD forward representation Lambda_i^{1/2} z_i.",
+      "suggested_feedback": "Replace the undefined inverse Lambda_i^{-1/2} in Appendix C (eq. (84)) with the forward PSD representation Q_i^T [Delta B_a^t]_i = Lambda_i^{1/2} z_i, z_i ~ N(0, I_N)."
+    },
+    "bindings": {
+      "paper": "f4b8317fca9101b98e42ac2338906c49351b35e335030ba9cf459075cd39e05b",
+      "statement": "a0f5ee669d04d3c86d5b4925ecb34c447997c310ef035cc88ca0224fbf449ce4",
+      "expected": "Statements.LemMomentBound.Statement",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b"
+    }
+  },
+  "lem:sv_bound": {
+    "paper_reading": "For N >= 1, intervention a, step t, and delta in (0, 2N] (C1), under MMSE estimation and no false negatives (C2), claiming independently learned columns (C3, Appendix D L734), Lemma 2 states unconditionally P{ sigma_max(Delta B_a^t) >= 2(N^2+2N)^{1/4} sqrt(ln(2N/delta) sum_{i=1}^N lambda_max(Phi_a^t(i))) } <= delta (C6). Appendix D eq. (104) (L774-776) requires the Gaussian-regime cap xi <= sqrt(4N / max_i lambda_i) sum_i lambda_i (C4), which is dropped from the lemma statement; non-strict >= also requires positive variance sum (C5).",
+    "lean_reading": "Under SvBoundHypotheses (1 <= N, 0 < delta <= 2N, 0 < lamMaxAll, lamMax i <= lamMaxAll, 0 < sum lamMax, IsSpectralGaussianCol per column, explicit IndepMatFamily on colDilation (Delta B) i, zero-mean colDilation, entrywise integrability of (colDilation)^m for m >= 2, and the explicit regime cap svRadius N delta (sum lamMax) <= sqrt(4N / lamMaxAll) * sum lamMax), mu { omega | svRadius N delta (sum lamMax) <= sigmaMax (Delta B omega) } <= ENNReal.ofReal delta. Assembled conditionally assuming Statements.MatrixBernstein.TroppSubExpBernstein (Tropp 2012, Thm. 6.2).",
+    "paper_refs": "manuscript/tex/journal.tex L353-L365, Appendix D L721-L782; paper.pdf p. 7, pp. 13-14",
+    "lean_refs": "Statements.LemSvBound.Statement, SvBoundHypotheses (lean/Statements/LemSvBound.lean L8-L41); Statements.MatrixBernstein.TroppSubExpBernstein; Assembly.lem_sv_bound; counterexample Proofs.LemSvBound.regime_constraint_fails_N_eq_one",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Two mathematical errors in the manuscript's Lemma 2: (1) the Gaussian-regime constraint (Appendix D eq. (775)) is dropped when inverting for delta, causing the stated bound to fail for small delta and for ALL delta in (0, 1] when N = 1 or one lambda_j dominates (proved formally at N = 1, delta = 1/2); (2) Appendix D L734 claims columns of Delta B are independently learned, which fails across ancestor-descendant pairs in a causal DAG. Additionally, the Lean proof is conditional on Tropp's sub-exponential matrix Bernstein inequality.",
+    "actor": "Author",
+    "next": "Author decides whether to add the Gaussian-regime constraint or switch to Tropp's full two-branch sub-exponential radius (edit-lem-sv-bound-regime), and whether to assume sample splitting for column independence or switch to a matrix martingale inequality (edit-lem-sv-bound-col-indep).",
+    "analysis": {
+      "summary": "Lean proves all deterministic Hermitian dilation algebra (H_i^m Loewner domination, spectral preservation lambda_max(H(M)) = sigma_max(M), and tail-inversion algebra) and proves the repaired Lemma 2 conditionally on Tropp's matrix Bernstein inequality, while exposing two substantive manuscript errors (dropped Gaussian-regime cap and invalid column-independence claim).",
+      "cases": [
+        {
+          "case": "C1, C6: Singular-value confidence radius and tail bound",
+          "paper": "P{ sigma_max(Delta B_a^t) >= 2(N^2+2N)^{1/4} sqrt(ln(2N/delta) sum_i lambda_max(Phi_i)) } <= delta.",
+          "lean": "mu { ω | svRadius N δ (∑ i, lamMax i) ≤ sigmaMax (ΔB ω) } ≤ ENNReal.ofReal δ.",
+          "why": "Exact formula match; Lean proves H(M) = ∑ H_i, H_i^m ⪯ ‖c_i‖^m I, lambdaMax(H(M)) = sigmaMax(M), and 2N exp(-svRadius^2 / (4√(N(N+2)) ∑ λ_i)) = δ.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C4: Dropped Gaussian-regime constraint on delta",
+          "paper": "Lemma 2 (L353-360) states the bound unconditionally for all delta, dropping Appendix D eq. (775)'s validity cap xi <= sqrt(4N / max_i lambda_i) sum_i lambda_i.",
+          "lean": "SvBoundHypotheses explicitly requires svRadius N δ (∑ i, lamMax i) ≤ √(4N / lamMaxAll) * ∑ i, lamMax i.",
+          "why": "Substituting svRadius into eq. (775) gives ln(2N/δ) <= √(N/(N+2)) * (∑ λ_i / max_i λ_i), which fails for small δ, fails for ALL δ ∈ (0, 1] when N = 1 (formally proved at N = 1, δ = 1/2 in Proofs.LemSvBound.regime_constraint_fails_N_eq_one), and fails whenever one λ_j dominates.",
+          "kind": "restriction",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C3: Invalid column-independence claim in causal DAGs",
+          "paper": "Appendix D L734 asserts 'Since the weight matrix consists of independently learned columns' without sample splitting.",
+          "lean": "SvBoundHypotheses explicitly requires IndepMatFamily (fun i ω => colDilation (ΔB ω) i) μ.",
+          "why": "In a causal DAG, node i's exogenous noise eps_i enters the regressor matrix X_{P_hat_j} of every descendant j of i, so OLS columns [Delta B]_i and [Delta B]_j are coupled rather than marginally independent.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C2, C5: Explicit positivity, zero-mean, integrability, and external Tropp Bernstein assumption",
+          "paper": "Implicitly assumes 0 < delta <= 2N, positive variance sum, zero-mean dilations, integrability, and cites Tropp (2012) matrix Bernstein.",
+          "lean": "SvBoundHypotheses states 0 < δ ≤ 2N, 0 < lamMaxAll, 0 < ∑ lamMax i, zero-mean colDilation, integrability of (colDilation)^m, and Assembly.lem_sv_bound assumes external Statements.MatrixBernstein.TroppSubExpBernstein.",
+          "why": "Guards against degenerate zero-variance and log(2N/δ) < 0 edge cases, and tracks the external Tropp (2012) Theorem 6.2 dependency transparently via --assumes.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "Conditional on TroppSubExpBernstein (Tropp 2012, Thm. 6.2), Lemma 2 holds ONLY under the explicit Gaussian-regime cap and explicit column-dilation independence; the unconditional manuscript statement is invalid outside that regime.",
+      "default_assessments": {
+        "86316fcd2c52b374294c86c2c075af5974e5f1d12a56d531e5e0e8cdd9d40fc5": {
+          "status": "justified",
+          "explanation": "Division by Real.Gamma (N/2) in IsSpectralGaussianCol is nonzero since 1 <= N."
+        },
+        "7ab7c3a25da22d607f651a431ab86e3d09cb9a773dd0d452f7ea40cc044417d8": {
+          "status": "justified",
+          "explanation": "Bochner integral in IsSpectralGaussianCol is guarded by explicit Integrable hypotheses."
+        },
+        "e8d2911afa0e81d1af71326117f6060b75cd8691c2b6a0231f6a49f3e35e393f": {
+          "status": "justified",
+          "explanation": "Real.sqrt (d k) is guarded by 0 <= d k."
+        },
+        "237dd4e224fc47c8e290312bd33f86e721495cf2b85d05363dd88ff7137ea7fe": {
+          "status": "justified",
+          "explanation": "ENNReal.ofReal δ is guarded by 0 < δ in SvBoundHypotheses."
+        },
+        "647260558cd0dec8b20d92fae27db69a81b7ae38e763e61e620bb3d11ca3478a": {
+          "status": "justified",
+          "explanation": "Division 4*N / lamMaxAll in SvBoundHypotheses is guarded by 0 < lamMaxAll."
+        },
+        "b47b9e8dd28b365f375a67023d5a0d88953874e45f1bbc1811e1ef2dd001e4a0": {
+          "status": "justified",
+          "explanation": "Real.sqrt (4*N / lamMaxAll) has strictly positive argument since 1 <= N and 0 < lamMaxAll."
+        },
+        "18e47412c468ec3b5594a2b465bd39aba464ca46adae065d11206c237db65260": {
+          "status": "justified",
+          "explanation": "matExp is invoked on colDilation^m under explicit entrywise Integrable hypotheses (and zero-mean hypothesis for m=1)."
+        },
+        "dfdd3e03b75a63371bafbbc9d7fa3beadfacd7283763e5e4de6df6f5d12e9336": {
+          "status": "justified",
+          "explanation": "sSup in sigmaMax is always nonempty (for 1 <= N) and bounded above by the Frobenius sum, proved in Proofs.LemSvBound.bilinear_bddAbove."
+        },
+        "066b1e7f1d7718ae8df7eeb8eca782c35e554024a5958ce29f91265b0ea7a0f2": {
+          "status": "justified",
+          "explanation": "Division 2*N / δ in svRadius is guarded by 0 < δ."
+        },
+        "2db8b8ac80e1e88dd008d409b51768489d8be3d4307021ba79cc9a69dca088c2": {
+          "status": "justified",
+          "explanation": "Real.log (2*N / δ) has argument >= 1 > 0 because 0 < δ <= 2*N."
+        },
+        "8f9ce67a4821d18ff69aca82736787c7fe6e3f1c3ebef14e5fb41f1da0b05341": {
+          "status": "justified",
+          "explanation": "Real.sqrt argument log(2N/δ) * lamSum is nonnegative since δ <= 2N and 0 < lamSum."
+        },
+        "e1844b3af56741ce171f99ea198eb9bf34a03ae59afdd8c446afceb5436f7eb8": {
+          "status": "justified",
+          "explanation": "vecNorm applies Real.sqrt to nonnegative vecNormSq."
+        }
+      },
+      "advice": "Revise Lemma 2 to either include the Gaussian-regime cap or adopt Tropp's full two-branch sub-exponential radius, and address ancestor-descendant column coupling (sample splitting or matrix Freedman martingale bound).",
+      "suggested_feedback": "Add the Gaussian-regime constraint (or full two-branch sub-exponential term) to Lemma 2, and resolve the non-independence of OLS columns across ancestor-descendant pairs in Appendix D."
+    },
+    "bindings": {
+      "paper": "1e94a2a4ea40a1f1929be0842e52abd25dcfa97f112d737f08ecbbb43dfe8211",
+      "statement": "37c676f1d948b26a3a71ff8b77f712536434288cf4bafcd87f57eac57605d9f7",
+      "expected": "Statements.LemSvBound.Statement",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b"
+    }
+  },
+  "thm:conf_bound": {
+    "paper_reading": "For N >= 1, intervention a, step t, and delta in (0, 2N] (C1), under MMSE estimation and no false negative errors (inheriting all Lemma 2 hypotheses, C2), with true/estimated linear systems (I - B_a)^T mu_a = nu and (I - B_hat_a^t)^T mu_hat_a^t = nu (implicitly requiring invertibility of I - B_hat_a^t, C3, and mu_a != 0 to avoid the 0 >= 0 degeneracy, C4), Theorem 1 concludes P{ |[Delta mu_a^t]_N| >= U(X^{1:t}, a, delta) } <= delta with U = 2(N^2+2N)^{1/4} ||[(I - B_hat_a^t)^{-1}]_N||_2 ||mu_a||_2 sqrt(ln(2N/delta) sum_i lambda_max(Phi_i)) (C5).",
+    "lean_reading": "For any measurable space Omega, N >= 1, probability measure mu, B, B_hat, nu, mu_a, mu_hat, lamMax, lamMaxAll, delta, assuming: IsUnit (1 - B), ∀ ω, IsUnit (1 - B_hat ω), (1 - B)^T *v mu_a = nu, ∀ ω, (1 - B_hat ω)^T *v mu_hat ω = nu, mu_a != 0, and SvBoundHypotheses mu (fun ω => B_hat ω - B) lamMax lamMaxAll δ, proves mu { ω | rewardRadius (invEstColN ω) mu_a δ (∑ i, lamMax i) ≤ |(mu_hat ω - mu_a) lastIdx| } ≤ ENNReal.ofReal δ. Assembled conditionally assuming Statements.MatrixBernstein.TroppSubExpBernstein transitively through Lemma 2.",
+    "paper_refs": "manuscript/tex/journal.tex L366-L381, Appendix E L784-L808; paper.pdf p. 7, p. 14",
+    "lean_refs": "Statements.ThmConfBound.Statement (lean/Statements/ThmConfBound.lean L10-L32); Statements.rewardRadius (lean/Statements/MatrixDefs.lean L58-L61); Assembly.thm_conf_bound",
+    "result": "difference",
+    "needs_author_confirmation": true,
+    "issue": "Theorem 1 inherits Lemma 2's dropped Gaussian-regime constraint and invalid column-independence claim, omits the invertibility/acyclicity requirement on I - B_hat_a^t used in Appendix E eq. (793), and omits mu_a != 0 (needed so the non-strict event {|Delta mu_N| >= U} does not become {0 >= 0} with probability 1 when mu_a = 0).",
+    "actor": "Author",
+    "next": "Author confirms adding invertibility of I - B_hat_a^t, mu_a != 0 (or strict >), and Lemma 2's validity conditions to Theorem 1 (edit-thm-conf-bound-conditions).",
+    "analysis": {
+      "summary": "Lean proves the deterministic Woodbury/resolvent perturbation bound and reduces Theorem 1 cleanly to Lemma 2 (conditionally assuming TroppSubExpBernstein), while surfacing four missing hypotheses in the manuscript statement: invertibility of I - B_hat_a^t, nonzero true mean mu_a != 0, and Lemma 2's regime cap and column independence.",
+      "cases": [
+        {
+          "case": "C1, C5: Deterministic Woodbury bound and exact reward-error confidence radius",
+          "paper": "P{ |[Delta mu_a^t]_N| >= U(X^{1:t}, a, delta) } <= delta with U = 2(N^2+2N)^{1/4} ||[(I - B_hat)^{-1}]_N||_2 ||mu_a||_2 sqrt(ln(2N/delta) sum_i lambda_max(Phi_i)).",
+          "lean": "mu { ω | rewardRadius (invEstColN ω) mu_a δ (∑ i, lamMax i) ≤ |(mu_hat ω - mu_a) lastIdx| } ≤ ENNReal.ofReal δ.",
+          "why": "Exact formula match; deterministic_reward_bound proves |[Δμ]_N| ≤ σ_max(ΔB) · ‖[(I - B_hat)⁻¹]_N‖₂ · ‖μ_a‖₂ pointwise even when [(I - B_hat)⁻¹]_N is random.",
+          "kind": "agrees"
+        },
+        {
+          "case": "C3: Missing invertibility / acyclicity hypothesis on I - B_hat_a^t",
+          "paper": "Theorem 1 assumes only MMSE estimation and no false negatives, without assuming the estimated graph is a DAG or I - B_hat_a^t is invertible (though Appendix E eq. (793) inverts it).",
+          "lean": "Explicitly requires IsUnit (1 - B) and ∀ ω, IsUnit (1 - B_hat ω).",
+          "why": "Without invertibility of I - B_hat_a^t, the estimated mean system (I - B_hat)^T mu_hat = nu and the resolvent identity (eq. (793)) are undefined (a learned cycle can make det(I - B_hat) = 0).",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C4: Zero-mean boundary degeneracy for non-strict inequality >=",
+          "paper": "Uses non-strict |Delta mu_N| >= U without requiring mu_a != 0.",
+          "lean": "Explicitly requires mu_a != 0 (and derives ||[(I - B_hat)^{-1}]_N||_2 > 0 automatically from IsUnit (1 - B_hat)).",
+          "why": "If mu_a = 0 (e.g., nu = 0), then Delta mu = 0 and U = 0, so {|Delta mu_N| >= U} = {0 >= 0} has probability 1 > delta for any delta < 1.",
+          "kind": "restriction",
+          "needs_author_confirmation": true
+        },
+        {
+          "case": "C2: Inherited Lemma 2 regime cap, column independence, and conditional Tropp Bernstein assumption",
+          "paper": "Invokes Lemma 2 unconditionally at Appendix E L807.",
+          "lean": "Takes SvBoundHypotheses for B_hat - B and assembles conditionally on Statements.MatrixBernstein.TroppSubExpBernstein via Lemma 2.",
+          "why": "Theorem 1 directly inherits both of Lemma 2's missing hypotheses (Gaussian-regime constraint and column-dilation independence) and its external Tropp matrix Bernstein dependency.",
+          "kind": "added hypothesis",
+          "needs_author_confirmation": true
+        }
+      ],
+      "scope": "The deterministic perturbation reduction to Lemma 2 is unconditionally verified; the probabilistic tail bound is conditional on TroppSubExpBernstein and requires invertibility of I - B_hat, mu_a != 0, column independence, and Lemma 2's Gaussian-regime constraint.",
+      "default_assessments": {
+        "86316fcd2c52b374294c86c2c075af5974e5f1d12a56d531e5e0e8cdd9d40fc5": {
+          "status": "justified",
+          "explanation": "Division by Real.Gamma (N/2) in IsSpectralGaussianCol is nonzero since 1 <= N."
+        },
+        "7ab7c3a25da22d607f651a431ab86e3d09cb9a773dd0d452f7ea40cc044417d8": {
+          "status": "justified",
+          "explanation": "Bochner integral in IsSpectralGaussianCol is guarded by explicit Integrable hypotheses."
+        },
+        "e8d2911afa0e81d1af71326117f6060b75cd8691c2b6a0231f6a49f3e35e393f": {
+          "status": "justified",
+          "explanation": "Real.sqrt (d k) is guarded by 0 <= d k."
+        },
+        "647260558cd0dec8b20d92fae27db69a81b7ae38e763e61e620bb3d11ca3478a": {
+          "status": "justified",
+          "explanation": "Division 4*N / lamMaxAll in SvBoundHypotheses is guarded by 0 < lamMaxAll."
+        },
+        "b47b9e8dd28b365f375a67023d5a0d88953874e45f1bbc1811e1ef2dd001e4a0": {
+          "status": "justified",
+          "explanation": "Real.sqrt (4*N / lamMaxAll) is strictly positive since 1 <= N and 0 < lamMaxAll."
+        },
+        "5750bdf83ac5da018d60a4ae764ef16af0fc14b756f1798e32e76a96ddd20a1f": {
+          "status": "justified",
+          "explanation": "ENNReal.ofReal δ is guarded by 0 < δ inside SvBoundHypotheses."
+        },
+        "f3228fe3ed5753adda50a534428fe3bfff8443f0b2c88c4fb9ec7b7a9fe32962": {
+          "status": "justified",
+          "explanation": "Nat subtraction N - 1 in lastIdx is guarded by hN : 1 ≤ N."
+        },
+        "76ed486474dab35680de49939f2892e80dd6afd8c95bce5947888f404dda2805": {
+          "status": "justified",
+          "explanation": "Inv.inv on (1 - B_hat ω) is guarded by ∀ ω, IsUnit (1 - B_hat ω)."
+        },
+        "2c2810d292be8ae2c31813785e94e2ca6ca3d0a4bfce7d9ff8119bef8332f256": {
+          "status": "justified",
+          "explanation": "Matrix.inv on (1 - B_hat ω) is nonsingular by ∀ ω, IsUnit (1 - B_hat ω)."
+        },
+        "191a1169c02e90afc2e5b8e656a8f0ed92476b05ed6dd53fdd5b08590cb3dc77": {
+          "status": "justified",
+          "explanation": "Compiler proof obligation N - 1 < N uses hN : 1 ≤ N so Nat subtraction never underflows."
+        },
+        "18e47412c468ec3b5594a2b465bd39aba464ca46adae065d11206c237db65260": {
+          "status": "justified",
+          "explanation": "matExp is guarded by explicit entrywise Integrable hypotheses in SvBoundHypotheses."
+        },
+        "066b1e7f1d7718ae8df7eeb8eca782c35e554024a5958ce29f91265b0ea7a0f2": {
+          "status": "justified",
+          "explanation": "Division 2*N / δ in svRadius is guarded by 0 < δ."
+        },
+        "2db8b8ac80e1e88dd008d409b51768489d8be3d4307021ba79cc9a69dca088c2": {
+          "status": "justified",
+          "explanation": "Real.log (2*N / δ) has argument >= 1 > 0 because 0 < δ <= 2*N."
+        },
+        "8f9ce67a4821d18ff69aca82736787c7fe6e3f1c3ebef14e5fb41f1da0b05341": {
+          "status": "justified",
+          "explanation": "Real.sqrt argument in svRadius is nonnegative since δ <= 2N and 0 < ∑ lamMax."
+        },
+        "e1844b3af56741ce171f99ea198eb9bf34a03ae59afdd8c446afceb5436f7eb8": {
+          "status": "justified",
+          "explanation": "vecNorm applies Real.sqrt to nonnegative vecNormSq."
+        }
+      },
+      "advice": "Update Theorem 1 to explicitly state invertibility of I - B_hat_a^t (acyclicity of the learned graph), mu_a != 0 (or strict inequality >), and the repaired Lemma 2 conditions (edit-thm-conf-bound-conditions).",
+      "suggested_feedback": "Add invertibility of I - B_hat_a^t, mu_a != 0 (or strict >), and Lemma 2's validity conditions to Theorem 1."
+    },
+    "bindings": {
+      "paper": "410cd67f96ddf30ead3f85867256e8d734461a3619f2df90b113ab0b640fccd7",
+      "statement": "99be98f1a515d0260d548d85ace2476c83e598d14d5835bfc8c459c7e11ff94b",
+      "expected": "Statements.ThmConfBound.Statement",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "manifest": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b"
+    }
+  }
+}

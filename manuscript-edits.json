@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "edits": {
+    "edit-prop-I-decomp-joint-indep": {
+      "claim": "prop:I_decomp",
+      "edition": "arXiv:2408.11240v2",
+      "location": "Appendix A, Proof of Proposition 2 (line 622)",
+      "original": "if $Z_1 \\perp Z_2, Z_4$ and $Z_3 \\perp Z_2, Z_4$.",
+      "replacement": "if $(Z_1, Z_3) \\perp (Z_2, Z_4)$.",
+      "reason": "Pairwise independence Z_1 ⊥ (Z_2, Z_4) and Z_3 ⊥ (Z_2, Z_4) does not imply joint factorization f(z_1, z_2, z_3, z_4) = f(z_1, z_3) f(z_2, z_4) (line 633) or the MI inequality I(Z_1 + Z_2; Z_3 + Z_4) <= I(Z_1; Z_3) + I(Z_2; Z_4): with Z_1, Z_2 i.i.d. uniform on {-1, +1}, Z_4 = 0, and Z_3 = Z_1 Z_2, both individual independences hold while Z_3 + Z_4 is a deterministic function of Z_1 + Z_2 (formalized in Proofs.PropIDecomp.pairwise_indep_counterexample_deterministic). Joint block independence (Z_1, Z_3) ⊥ (Z_2, Z_4) holds in the Proposition 2 substitution because (Z_1, Z_3) and (Z_2, Z_4) depend on disjoint blocks of mutually independent exogenous noise (conditioned on fixed Chat).",
+      "status": "Proposed"
+    },
+    "edit-prop-graph-error-centering": {
+      "claim": "prop:graph_error",
+      "edition": "arXiv:2408.11240v2",
+      "location": "Appendix B, Proof of Proposition 3 (lines 651-654)",
+      "original": "\\bm{X}^{1:t}_i(a_i) &= \\trans{\\left[\\bm{B}_{\\bm{a}}\\right]}_{i,\\mathcal{Q}} \\bm{X}^{1:t}_{\\mathcal{Q}}(a_i) + \\trans{\\bm{0}} \\bm{X}^{1:t}_{\\mathcal{S} \\backslash \\mathcal{Q}}(a_i) + \\bm{\\epsilon}^{1:t}_i(a_i) \\\\\n&= \\trans{\\left[\\bm{B}_{\\bm{a}}\\right]}_{i,\\mathcal{S}} \\bm{X}^{1:t}_{\\mathcal{S}}(a_i) + \\bm{\\epsilon}^{1:t}_i(a_i)",
+      "replacement": "\\bm{X}^{1:t}_i(a_i) - \\nu_i \\bm{1}^{\\top} &= \\trans{\\left[\\bm{B}_{\\bm{a}}\\right]}_{i,\\mathcal{Q}} \\bm{X}^{1:t}_{\\mathcal{Q}}(a_i) + \\trans{\\bm{0}} \\bm{X}^{1:t}_{\\mathcal{S} \\backslash \\mathcal{Q}}(a_i) + \\tilde{\\bm{\\epsilon}}^{1:t}_i(a_i) \\\\\n&= \\trans{\\left[\\bm{B}_{\\bm{a}}\\right]}_{i,\\mathcal{S}} \\bm{X}^{1:t}_{\\mathcal{S}}(a_i) + \\tilde{\\bm{\\epsilon}}^{1:t}_i(a_i)",
+      "reason": "Equations (652)-(653) write uncentered noise \\epsilon_i^{1:t} (which has mean \\nu_i), whereas eq. (658) substitutes zero-mean \\tilde{\\epsilon}_i^{1:t} without subtracting \\nu_i from X_i^{1:t}. Proposition 3 also implicitly requires full row rank of the design matrix (invertibility of the Gram matrix X_S X_S^T) and that false-positive parent sets exclude node i and its descendants (which does not follow from 'no false negatives' alone unless acyclicity is assumed).",
+      "status": "Proposed"
+    },
+    "edit-lem-moment-bound-singular-cov": {
+      "claim": "lem:moment_bound",
+      "edition": "arXiv:2408.11240v2",
+      "location": "Appendix C, Proof of Lemma 1 (lines 690-695)",
+      "original": "\\begin{align}\n&\\left\\lVert \\trans{\\bm{Q}}_i \\left[\\Delta\\bm{B}_{\\bm{a}}^t\\right]_i \\right\\rVert_2^2 \\leq \\lambda_{\\max}(\\bm{\\Lambda}_i) \\bigl\\lVert \\bm{\\Lambda}_i^{-1/2} \\trans{\\bm{Q}}_i \\left[\\Delta\\bm{B}_{\\bm{a}}^t\\right]_i \\bigr\\rVert_2^2 \\\\\n&\\hspace{60pt} = \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i)) \\bigl\\lVert \\bm{\\Lambda}_i^{-1/2} \\trans{\\bm{Q}}_i \\left[\\Delta\\bm{B}_{\\bm{a}}^t\\right]_i \\bigr\\rVert_2^2.\n\\label{eq:chi_bound}\n\\end{align}\nNotice that $\\bigl\\lVert \\bm{\\Lambda}_i^{-1/2} \\trans{\\bm{Q}}_i \\left[\\Delta\\bm{B}_{\\bm{a}}^t\\right]_i \\bigr\\rVert_2^2$ follows a Chi-squared distribution with $N$ degrees of freedom",
+      "replacement": "Writing $\\trans{\\bm{Q}}_i \\left[\\Delta\\bm{B}_{\\bm{a}}^t\\right]_i = \\bm{\\Lambda}_i^{1/2} \\bm{z}_i$ with $\\bm{z}_i \\sim \\mathcal{N}(\\bm{0}, \\bm{I}_N)$ (avoiding the undefined inverse $\\bm{\\Lambda}_i^{-1/2}$ when $|\\widehat{\\mathcal{P}}_i(a_i)| < N$), we have\n\\begin{equation}\n\\left\\lVert \\trans{\\bm{Q}}_i \\left[\\Delta\\bm{B}_{\\bm{a}}^t\\right]_i \\right\\rVert_2^2 = \\sum_{k=1}^N [\\bm{\\Lambda}_i]_{kk} z_{i,k}^2 \\leq \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i)) \\left\\lVert \\bm{z}_i \\right\\rVert_2^2,\n\\label{eq:chi_bound}\n\\end{equation}\nwhere $\\left\\lVert \\bm{z}_i \\right\\rVert_2^2$ follows a Chi-squared distribution with $N$ degrees of freedom",
+      "reason": "In any DAG, |P_hat_i(a_i)| <= N - 1 < N (diagonal entry (i, i) and non-parent entries of [Delta B_a^t]_i are deterministically zero), so the N x N covariance matrix Phi_a^t(i) and its eigenvalue matrix Lambda_i are always singular and Lambda_i^{-1/2} does not exist. Representing Q_i^T [Delta B_a^t]_i = Lambda_i^{1/2} z_i with z_i ~ N(0, I_N) preserves the exact conclusion of Lemma 1 for all PSD covariances of rank <= N (formalized in Proofs.LemMomentBound.lem_moment_bound).",
+      "status": "Proposed"
+    },
+    "edit-lem-sv-bound-regime": {
+      "claim": "lem:sv_bound",
+      "edition": "arXiv:2408.11240v2",
+      "location": "Section IV, Lemma 2 (lines 353-360) & Appendix D (lines 773-781)",
+      "original": "\\begin{lemma} \\label{lem:sv_bound}\nWith MMSE estimation and the assumption of no false negative error, the following inequality holds,\n\\begin{multline}\n\\P\\biggl\\{\\sigma_{\\max}(\\Delta\\bm{B}_{\\bm{a}}^t) \\geq 2\\left(N^2+2N\\right)^{1/4} \\\\\n\\times \\sqrt{\\ln\\Bigl(\\frac{2N}{\\delta}\\Bigr) \\sum_{i=1}^N \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))} \\biggr\\} \\leq \\delta,\n\\end{multline}\nwhere $\\sigma_{\\max}(\\cdot)$ represents the maximum singular-value.\n\\end{lemma}",
+      "replacement": "\\begin{lemma} \\label{lem:sv_bound}\nWith MMSE estimation, independent column estimates, and no false negative errors, for any $\\delta \\in (0, 2N]$ satisfying the Gaussian-regime constraint $\\ln(2N/\\delta) \\leq \\sqrt{\\frac{N}{N+2}} \\frac{\\sum_{i=1}^N \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))}{\\max_i \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))}$, the following inequality holds:\n\\begin{multline}\n\\P\\biggl\\{\\sigma_{\\max}(\\Delta\\bm{B}_{\\bm{a}}^t) \\geq 2\\left(N^2+2N\\right)^{1/4} \\\\\n\\times \\sqrt{\\ln\\Bigl(\\frac{2N}{\\delta}\\Bigr) \\sum_{i=1}^N \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))} \\biggr\\} \\leq \\delta,\n\\end{multline}\nwhere $\\sigma_{\\max}(\\cdot)$ represents the maximum singular value. (For arbitrary $\\delta \\in (0, 2N]$, the full sub-exponential matrix Bernstein radius includes an additional linear term $2\\sqrt{\\frac{N+2}{4}\\max_i \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))}\\,\\ln(2N/\\delta)$.)\n\\end{lemma}",
+      "reason": "Appendix D (eq. (775)) applies Tropp's sub-exponential matrix Bernstein inequality in its Gaussian regime, valid only when xi <= sqrt(4N / max_i lambda_max(Phi_i)) * sum_i lambda_max(Phi_i), but then solves for xi in terms of delta and states Lemma 2 unconditionally for all delta. Substituting xi back yields ln(2N/delta) <= sqrt(N/(N+2)) * (sum_i lambda_i)/(max_i lambda_i), which fails for all sufficiently small delta, fails for all delta in (0, 1] when N = 1 (e.g. N=1, delta=1/2, formalized in Proofs.LemSvBound.regime_constraint_fails_N_eq_one), and fails for all delta in (0, 1] whenever a single lambda_j dominates.",
+      "status": "Proposed"
+    },
+    "edit-lem-sv-bound-col-indep": {
+      "claim": "lem:sv_bound",
+      "edition": "arXiv:2408.11240v2",
+      "location": "Appendix D, Proof of Lemma 2 (line 734)",
+      "original": "Since the weight matrix consists of independently learned columns, we decompose the dilation as",
+      "replacement": "Assuming the column dilations $\\bm{H}_i$ are mutually independent (e.g., via sample splitting across nodes; without sample splitting, ancestor noise $\\epsilon_i$ enters the design matrices $\\bm{X}_{\\widehat{\\mathcal{P}}_j}$ of descendants $j$, coupling columns and requiring a matrix martingale inequality along a topological order), we decompose the dilation as",
+      "reason": "In a causal DAG under the LinSEM x = B_a^T x + epsilon, node i's exogenous noise epsilon_i enters the regressor matrix X_{P_hat_j} for every descendant j of i, so the OLS column error vectors [Delta B_a^t]_i and [Delta B_a^t]_j are NOT marginally independent. Applying Tropp's independent-summand matrix Bernstein inequality to sum_i H_i therefore requires either sample splitting across nodes or replacing it with a matrix martingale (Freedman) bound along a topological order.",
+      "status": "Proposed"
+    },
+    "edit-thm-conf-bound-conditions": {
+      "claim": "thm:conf_bound",
+      "edition": "arXiv:2408.11240v2",
+      "location": "Section IV, Theorem 1 (lines 366-376)",
+      "original": "\\begin{theorem} \\label{thm:conf_bound}\nUnder the assumption of MMSE estimation and no false negative errors, the following inequality holds:",
+      "replacement": "\\begin{theorem} \\label{thm:conf_bound}\nUnder the assumptions of Lemma~\\ref{lem:sv_bound} (including column independence and the Gaussian-regime constraint on $\\delta$, or using the full sub-exponential radius), assuming $\\bm{I} - \\widehat{\\bm{B}}_{\\bm{a}}^t$ is invertible (e.g., the estimated graph is a DAG) and $\\bm{\\mu}_{\\bm{a}} \\neq \\bm{0}$ (or replacing $\\geq$ by $>$), the following inequality holds:",
+      "reason": "Theorem 1 inherits Lemma 2's dropped Gaussian-regime constraint on delta and invalid column-independence claim. In addition, Appendix E (eq. (793)) inverts I - B_hat_a^t via the resolvent/Woodbury identity without stating invertibility (acyclicity of the estimated graph) in Theorem 1, and when mu_a = 0 the non-strict event {|Delta mu_N| >= U} reduces to {0 >= 0} of probability 1 > delta.",
+      "status": "Proposed"
+    }
+  }
+}
