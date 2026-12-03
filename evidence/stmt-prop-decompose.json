@@ -1,0 +1,146 @@
+{
+  "statement_only": true,
+  "contract": "StatementsContract.lean",
+  "expected": "Statements.PropDecompose.Statement",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "name": "plausible",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "targets": [],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Prelude.lean": "b36dd887168ed2119ad37b0d59d7742cde2401163664eee8c3ce521f13f8186d",
+    "Statements.lean": "ad5d6dc645f844b1a2502e501ff4b12cc1f93c8c179f5cc47ab1cb9e6c48a7d9",
+    "Statements/LemMomentBound.lean": "1e3b1a0a15d7982a6382b702cfd50cce8d6ad5b7a0346cf15ecfed43360b62a3",
+    "Statements/LemSvBound.lean": "4477f8d568beb33f63967e4da2c2c20ac1957e5ca8fefb0dc37ea30a7d80f54b",
+    "Statements/MatrixBernstein.lean": "ba0576bd9212271a199c1e52de7365a25e9eccd0350e8be920b0c38cc05e2742",
+    "Statements/MatrixDefs.lean": "415dfa164e1260849a0bc5b4c9f1a767af04147f3b1d7b33019cf766ac2c9453",
+    "Statements/PropDecompose.lean": "f4590b1021e39c1b61a13b2f1ccd4b7c3607251c5a7504cd2693c67abe5044f9",
+    "Statements/PropGraphError.lean": "2556193896a4a680f11c3eb7aaef174f16286776c56ebd4f3f58a071ac55d530",
+    "Statements/PropIDecomp.lean": "cb7c70963fe08ce0e2a4e2ee466ae8a07aaab3c51f4d2ae756a6b9144fa54476",
+    "Statements/ThmConfBound.lean": "3f17924b02401a2559873ac023840c99ab645df87ba7b9491c92625cc83f6adf",
+    "StatementsContract.lean": "7db6d6fe7b85008bc193547a0221ec460c3828c4c4bfff6c4169e61fd317ba8f",
+    "lake-manifest.json": "56dd6903744ae8e35eb72ef2be7b8a9ab851fbdbe86e77f8dda06a97523abc8b",
+    "lakefile.toml": "8083a1fefc17ea540b460e5785b6bf1981749d4600fabc4a38a8355151bec29f",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "checked_lean_loc": 301,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'Statements.PropDecompose.Statement' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-EXPECTED-WITNESS {\"needed\":\"\u2203 N E, Statements.PropDecompose.IsDAG E\"}",
+  "statement": {
+    "expected": "Statements.PropDecompose.Statement",
+    "sha256": "dee601b286172c560a26b544809070da9f1e1359cd6990a6d295c8ff687941a7",
+    "constants": [
+      {
+        "name": "Statements.PropDecompose.IsDAG",
+        "file": "Statements/PropDecompose.lean",
+        "lines": [
+          6,
+          9
+        ],
+        "sha256": "2f2658d6fad8d284b9013b82395e8823b29518e119d48f26d6500b5f8663fe3e",
+        "noncomputable": false,
+        "pp_no_notation": "{N : Nat} \u2192 Finset (Prod (Fin N) (Fin N)) \u2192 Prop := fun {N} E => \u2200 (i : Fin N), Not (Relation.TransGen (fun u v => Membership.mem E (Prod.mk u v)) i i)"
+      },
+      {
+        "name": "Statements.PropDecompose.IsIncomingDecomposition",
+        "file": "Statements/PropDecompose.lean",
+        "lines": [
+          11,
+          21
+        ],
+        "sha256": "33c901ddf14bcd8be4937788f2484b0b53bebabfb6ca8af7a018c2613b2fe844",
+        "noncomputable": false,
+        "pp_no_notation": "{N : Nat} \u2192 Finset (Prod (Fin N) (Fin N)) \u2192 (Fin N \u2192 Prod (Finset (Fin N)) (Finset (Prod (Fin N) (Fin N)))) \u2192 Prop := fun {N} E G =>\n  And (\u2200 (i : Fin N), And (Eq (G i).1 (singleton i)) (Eq (G i).2 (Finset.filter (fun e => Eq e.2 i) E)))\n    (And (Eq (Finset.univ.biUnion fun i => (G i).1) Finset.univ)\n      (And (\u2200 (i j : Fin N), Ne i j \u2192 Disjoint (G i).1 (G j).1)\n        (And (Eq (Finset.univ.biUnion fun i => (G i).2) E) (\u2200 (i j : Fin N), Ne i j \u2192 Disjoint (G i).2 (G j).2))))"
+      },
+      {
+        "name": "Statements.PropDecompose.Statement",
+        "file": "Statements/PropDecompose.lean",
+        "lines": [
+          23,
+          29
+        ],
+        "sha256": "d6baa11a686af036741e7c2beb98581b67b48f99ada2c8bb73456245a527826e",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (N : Nat) (E : Finset (Prod (Fin N) (Fin N))),\n  Statements.PropDecompose.IsDAG E \u2192 ExistsUnique fun G => Statements.PropDecompose.IsIncomingDecomposition E G"
+      }
+    ]
+  },
+  "defaults": [],
+  "expected_witness_proposition": "\u2203 N E, Statements.PropDecompose.IsDAG E",
+  "reachable_local_defs": 3
+}

@@ -1,0 +1,29 @@
+name = "CausalBanditsErrorControl"
+version = "0.1.0"
+defaultTargets = ["Statements", "Routine", "Proofs", "Assembly"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Prelude"
+
+[[lean_lib]]
+name = "Statements"
+
+[[lean_lib]]
+name = "Routine"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Assembly"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

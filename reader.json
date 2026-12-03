@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "prop:decompose": {
+      "reference": "Proposition 1",
+      "page": 4,
+      "headline": true,
+      "summary": "Every finite directed acyclic graph (DAG) can be uniquely partitioned into incoming-edge sub-graphs, one per node, consisting of that node together with all directed edges pointing into it.",
+      "sketch": "Given a DAG $(\\mathcal{V}, \\mathcal{B})$ with $\\mathcal{V} = \\{1, \\dots, N\\}$, define for each $i \\in \\mathcal{V}$ the sub-graph $\\mathcal{G}_i = (\\{i\\}, \\{(k, i) : k \\in \\mathcal{P}_i\\})$. Every directed edge $(u, v) \\in \\mathcal{B}$ has a unique target node $v$, so the edge sets $\\mathcal{B}_i$ form a disjoint partition of $\\mathcal{B}$ whose union recovers $\\mathcal{B}$. Uniqueness follows because any decomposition where each sub-graph contains a single node $i$ and all incoming edges to $i$ is completely determined by the parent sets $\\mathcal{P}_i$."
+    },
+    "prop:I_decomp": {
+      "reference": "Proposition 2",
+      "page": 5,
+      "headline": true,
+      "proof_location": "Appendix A (p. 12)",
+      "proof_source": {
+        "path": "manuscript/tex/journal.tex",
+        "lines": "616-646"
+      },
+      "summary": "Under independent exogenous noise variables, the mutual information between a node's estimation residual and a candidate parent is upper bounded by the sum of a non-ancestor (causal error) mutual information term and an ancestor (intrinsic error) mutual information term.",
+      "sketch": "Write the residual $r_i^t(a_i) = Z_1 + Z_2$ and node value $x_j = Z_3 + Z_4$, splitting the exogenous noise sums across non-ancestors $l \\notin \\mathcal{A}_i(a_i)$ ($Z_1, Z_3$) and ancestors $k \\in \\mathcal{A}_i(a_i)$ ($Z_2, Z_4$). By the data processing inequality, $I(Z_1 + Z_2; Z_3 + Z_4) \\le I(Z_1, Z_2; Z_3, Z_4)$. Because the disjoint noise blocks are jointly independent, $(Z_1, Z_3) \\perp (Z_2, Z_4)$, the joint density factors as $f(z_1, z_3) f(z_2, z_4)$ and the joint mutual information splits additively into $I(Z_1; Z_3) + I(Z_2; Z_4)$."
+    },
+    "prop:graph_error": {
+      "reference": "Proposition 3",
+      "page": 5,
+      "headline": true,
+      "proof_location": "Appendix B (p. 13)",
+      "proof_source": {
+        "path": "manuscript/tex/journal.tex",
+        "lines": "648-676"
+      },
+      "summary": "Under ordinary least-squares (MMSE) weight estimation, including extra non-parent edges (false positives only) yields conditionally unbiased edge-weight estimates, whereas omitting true parent edges (false negatives only) introduces an explicit omitted-variable bias proportional to the omitted weights.",
+      "sketch": "When only false-positive edges occur ($\\mathcal{P}_i(a_i) \\subseteq \\widehat{\\mathcal{P}}_i(a_i)$) and no descendants are included, padding the true weight vector with zeros gives $\\bm{X}_i = \\bm{B}_{i,\\mathcal{S}}^\\top \\bm{X}_{\\mathcal{S}} + \\bm{\\epsilon}_i$, so the OLS normal equations cancel the Gram matrix and the zero-mean noise term vanishes in conditional expectation. When only false-negative edges occur ($\\widehat{\\mathcal{P}}_i(a_i) \\subset \\mathcal{P}_i(a_i)$), the missing parent contribution $\\bm{B}_{i,\\mathcal{P}_i \\setminus \\widehat{\\mathcal{P}}_i}^\\top \\bm{X}_{\\mathcal{P}_i \\setminus \\widehat{\\mathcal{P}}_i}$ remains in the regression target. Applying the OLS projection $(\\bm{X}_{\\mathcal{Q}} \\bm{X}_{\\mathcal{Q}}^\\top)^{-1} \\bm{X}_{\\mathcal{Q}}$ yields the true retained weights plus the standard omitted-variable bias term."
+    },
+    "lem:moment_bound": {
+      "reference": "Lemma 1",
+      "page": 7,
+      "headline": false,
+      "proof_location": "Appendix C (p. 13)",
+      "proof_source": {
+        "path": "manuscript/tex/journal.tex",
+        "lines": "678-719"
+      },
+      "summary": "When there are no false-negative errors and the weight error vector is zero-mean Gaussian with covariance $\\bm{\\Phi}_{\\bm{a}}^t(i)$, its $m$-th Euclidean-norm moment ($m \\ge 2$) satisfies a factorial sub-exponential growth bound governed by $\\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))$.",
+      "sketch": "Diagonalize the covariance $\\bm{\\Phi}_{\\bm{a}}^t(i) = \\bm{Q}_i \\bm{\\Lambda}_i \\bm{Q}_i^\\top$ so the rotated error $\\bm{Q}_i^\\top [\\Delta \\bm{B}_{\\bm{a}}^t]_i$ has independent coordinates with variances at most $\\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))$, bounding its squared Euclidean norm by $\\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))$ times a $\\chi^2_N$ variable (with support of rank $\\le N$). Applying Jensen's inequality $\\mathbb{E}[\\|v\\|_2^m] \\le \\sqrt{\\mathbb{E}[(\\|v\\|_2^2)^m]}$ and the exact $\\chi^2_N$ moment $2^m \\Gamma(m + N/2)/\\Gamma(N/2) = \\prod_{k=1}^m (N + 2k - 2)$ reduces the claim to the elementary product bound $\\prod_{k=1}^m \\frac{N+2k-2}{k^2} \\le N (\\frac{N+2}{4})^{m-1}$ for $m \\ge 2$."
+    },
+    "lem:sv_bound": {
+      "reference": "Lemma 2",
+      "page": 7,
+      "headline": false,
+      "proof_location": "Appendix D (pp. 13\u201314)",
+      "proof_source": {
+        "path": "manuscript/tex/journal.tex",
+        "lines": "721-782"
+      },
+      "summary": "Under MMSE estimation without false-negative errors, the largest singular value of the edge-weight error matrix $\\Delta \\bm{B}_{\\bm{a}}^t$ is bounded with probability at least $1 - \\delta$ by a logarithmic confidence radius in terms of $\\sum_{i=1}^N \\lambda_{\\max}(\\bm{\\Phi}_{\\bm{a}}^t(i))$.",
+      "sketch": "Embed $\\Delta \\bm{B}_{\\bm{a}}^t$ into its $2N \\times 2N$ symmetric Hermitian dilation $\\bm{H}(\\Delta \\bm{B}_{\\bm{a}}^t) = \\sum_{i=1}^N \\bm{H}_i$ split column by column, preserving $\\lambda_{\\max}(\\bm{H}) = \\sigma_{\\max}(\\Delta \\bm{B}_{\\bm{a}}^t)$. Each rank-2 summand satisfies $\\bm{H}_i^m = \\|c_i\\|_2^{m-1} \\bm{H}_i$ (odd $m$) or $\\|c_i\\|_2^{m-2} \\bm{H}_i^2$ (even $m$), whence $\\bm{H}_i^m \\preceq \\|c_i\\|_2^m \\bm{I}$, and Lemma 1 provides the sub-exponential moment condition $\\mathbb{E}[\\bm{H}_i^m] \\preceq m! \\sqrt{\\frac{4N}{N+2}} (\\lambda_{\\max}(\\bm{\\Phi}_i)\\frac{N+2}{4})^{m/2} \\bm{I}$. Applying Tropp's matrix Bernstein inequality in the Gaussian regime and inverting the tail probability for $\\delta$ yields the stated radius\u2014though the manuscript omits both the Gaussian-regime upper cap on $\\xi$ (equivalently a lower bound on $\\delta$) and the column-independence hypothesis that fails across ancestor-descendant pairs."
+    },
+    "thm:conf_bound": {
+      "reference": "Theorem 1",
+      "page": 7,
+      "headline": true,
+      "proof_location": "Appendix E (p. 14)",
+      "proof_source": {
+        "path": "manuscript/tex/journal.tex",
+        "lines": "784-808"
+      },
+      "summary": "Under MMSE estimation without false-negative errors, the estimation error of the expected reward at node $N$ is bounded with probability at least $1 - \\delta$ by the product of the estimated inverse-flow column norm, the true mean vector norm, and the spectral confidence radius of Lemma 2.",
+      "sketch": "From the true and estimated linear systems $(\\bm{I} - \\bm{B}_{\\bm{a}})^\\top \\bm{\\mu}_{\\bm{a}} = \\bm{\\nu}$ and $(\\bm{I} - \\widehat{\\bm{B}}_{\\bm{a}}^t)^\\top \\hat{\\bm{\\mu}}_{\\bm{a}}^t = \\bm{\\nu}$, the resolvent/Woodbury identity yields $\\Delta \\bm{\\mu}_{\\bm{a}}^t = (\\bm{I} - \\widehat{\\bm{B}}_{\\bm{a}}^t)^{-\\top} (\\Delta \\bm{B}_{\\bm{a}}^t)^\\top \\bm{\\mu}_{\\bm{a}}$. Taking the $N$-th coordinate and applying Cauchy\u2013Schwarz together with the operator-norm bound gives $|[\\Delta \\bm{\\mu}_{\\bm{a}}^t]_N| \\le \\|[(\\bm{I} - \\widehat{\\bm{B}}_{\\bm{a}}^t)^{-1}]_N\\|_2 \\cdot \\sigma_{\\max}(\\Delta \\bm{B}_{\\bm{a}}^t) \\cdot \\|\\bm{\\mu}_{\\bm{a}}\\|_2$. Combining this deterministic perturbation inequality with the probabilistic bound of Lemma 2 yields Theorem 1 (subject to invertibility of $\\bm{I} - \\widehat{\\bm{B}}_{\\bm{a}}^t$ and the validity conditions of Lemma 2)."
+    }
+  },
+  "dependencies": [
+    {
+      "claim": "lem:moment_bound",
+      "prerequisite": "prop:graph_error",
+      "reason": "Appendix C (line 680) uses the unbiasedness of MMSE edge-weight estimation under no false-negative errors from Proposition 3 to assert that each error column is zero-mean Gaussian."
+    },
+    {
+      "claim": "lem:sv_bound",
+      "prerequisite": "lem:moment_bound",
+      "reason": "Appendix D (lines 762\u2013766) invokes Lemma 1 to bound the matrix moments E[H_i^m] of each column's Hermitian dilation before applying Tropp's sub-exponential matrix Bernstein inequality."
+    },
+    {
+      "claim": "thm:conf_bound",
+      "prerequisite": "lem:sv_bound",
+      "reason": "Appendix E (line 807) combines the deterministic Woodbury perturbation bound on |[Delta mu]_N| with the high-probability singular-value bound of Lemma 2."
+    }
+  ]
+}

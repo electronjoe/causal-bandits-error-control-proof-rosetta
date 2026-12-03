@@ -1,0 +1,30 @@
+{
+  "candidate_dependencies": [],
+  "candidate_extra_claims": [
+    {
+      "id": "alg:CSL",
+      "kind": "proposition",
+      "title": "The Causal Sub-graph Learning Scheme",
+      "file": "manuscript/tex/journal.tex",
+      "start_line": 300,
+      "end_line": 314,
+      "adjacent_proof": false
+    },
+    {
+      "id": "alg:CSL-UCB",
+      "kind": "proposition",
+      "title": "The CSL-UCB Scheme",
+      "file": "manuscript/tex/journal.tex",
+      "start_line": 388,
+      "end_line": 408,
+      "adjacent_proof": false
+    }
+  ],
+  "unmatched_pages": [
+    "lem:sv_bound"
+  ],
+  "source_order_to_review": [
+    "journal.tex"
+  ],
+  "unvisited_tex": []
+}
