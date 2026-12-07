@@ -1,9 +1,9 @@
-# Proof Atlas: *Asymmetric Graph Error Control with Low Complexity in Causal Bandits*
+# Proof Rosetta: *Asymmetric Graph Error Control with Low Complexity in Causal Bandits*
 
-[![Verify Lean claims](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/causal_bandits_error_control_proof_atlas/actions/workflows/pages.yml)
+[![Verify Lean claims](https://github.com/electronjoe/causal-bandits-error-control-proof-rosetta/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/causal-bandits-error-control-proof-rosetta/actions/workflows/verify-lean.yml)
+[![Publish Proof Rosetta](https://github.com/electronjoe/causal-bandits-error-control-proof-rosetta/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/causal-bandits-error-control-proof-rosetta/actions/workflows/pages.yml)
 
-**Live Proof Atlas Explorer & Dashboard:** <https://electronjoe.github.io/causal_bandits_error_control_proof_atlas/>
+**Live Proof Rosetta Explorer & Dashboard:** <https://electronjoe.github.io/causal-bandits-error-control-proof-rosetta/>
 
 **Bound Manuscript:** Chen Peng, Di Zhang, and Urbashi Mitra, *Asymmetric Graph Error Control with Low Complexity in Causal Bandits*, [arXiv:2408.11240v2](https://arxiv.org/abs/2408.11240v2) (26 Jun 2025; revised from Aug 2024; IEEE Trans. Signal Processing).
 
@@ -47,7 +47,7 @@ cd ..
 python3 tools/proof-atlas/scripts/atlas.py challenge . --check
 cd lean && lake env leanchecker --fresh Solution
 
-# 3. Re-audit all assembled claims and rebuild the static Proof Atlas + manifest
+# 3. Re-audit all assembled claims and rebuild the static Proof Rosetta + manifest
 cd ..
 python3 tools/proof-atlas/scripts/atlas.py assemble . --audit
 python3 tools/proof-atlas/scripts/atlas.py build .
@@ -56,4 +56,4 @@ python3 tools/proof-atlas/scripts/atlas.py manifest .
 
 ## AI-Use & Model Provenance Disclosure
 
-The Lean 4 formalization, mathematical audit, blind correspondence readings, and Proof Atlas packaging in this repository were authored with AI assistance using **Gemini 4 Neon (High)** running the `build-proof-atlas` skill workflow. All formal Lean proofs in `lean/` are independently kernel-checked by Lean 4 (`v4.33.1`) and replayed in offline paranoid GitHub Actions CI (`verify-lean.yml`), while plain-English explanations, correspondence analyses, and proposed manuscript edits remain human-reviewable prose awaiting author confirmation.
+The Lean 4 formalization, mathematical audit, blind correspondence readings, and Proof Rosetta packaging in this repository were authored with AI assistance using **Gemini 4 Neon (High)** running the `build-proof-atlas` skill workflow. All formal Lean proofs in `lean/` are independently kernel-checked by Lean 4 (`v4.33.1`) and replayed in offline paranoid GitHub Actions CI (`verify-lean.yml`), while plain-English explanations, correspondence analyses, and proposed manuscript edits remain human-reviewable prose awaiting author confirmation.

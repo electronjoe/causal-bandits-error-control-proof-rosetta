@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use this Proof Atlas formalization or audit in your work, please cite both this repository and the underlying manuscript."
-title: "Proof Atlas: Asymmetric Graph Error Control with Low Complexity in Causal Bandits"
+message: "If you use this Proof Rosetta formalization or audit in your work, please cite both this repository and the underlying manuscript."
+title: "Proof Rosetta: Asymmetric Graph Error Control with Low Complexity in Causal Bandits"
 type: software
 license: MIT
-repository-code: "https://github.com/electronjoe/causal_bandits_error_control_proof_atlas"
-url: "https://electronjoe.github.io/causal_bandits_error_control_proof_atlas/"
+repository-code: "https://github.com/electronjoe/causal-bandits-error-control-proof-rosetta"
+url: "https://electronjoe.github.io/causal-bandits-error-control-proof-rosetta/"
 date-released: "2026-12-03"
 authors:
-  - name: "Proof Atlas Contributors"
+  - name: "Proof Rosetta Contributors"
 preferred-citation:
   type: article
   title: "Asymmetric Graph Error Control with Low Complexity in Causal Bandits"

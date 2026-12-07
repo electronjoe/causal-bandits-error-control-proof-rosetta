@@ -10,7 +10,7 @@
   "edition": "arXiv:2408.11240v2",
   "revision": "2408.11240v2",
   "publication": "https://arxiv.org/abs/2408.11240v2",
-  "paper_overview": "This paper studies causal bandits with soft interventions on an unknown linear structural equation model (LinSEM) DAG. It introduces Causal Sub-graph Learning (CSL), which learns incoming-edge sub-graphs using an edge-weighted mutual information criterion designed to suppress false-negative edge rejections, and couples it with an upper confidence bound intervention strategy (CSL-UCB) and a sub-graph GLR change detector (CSL-UCB-CD). This Proof Atlas inventories and audits all six formal mathematical claims (Propositions 1–3, Lemmas 1–2, and Theorem 1); Algorithms 1 and 2 are pseudocode procedures without formal sample-complexity theorems in the manuscript.",
+  "paper_overview": "This paper studies causal bandits with soft interventions on an unknown linear structural equation model (LinSEM) DAG. It introduces Causal Sub-graph Learning (CSL), which learns incoming-edge sub-graphs using an edge-weighted mutual information criterion designed to suppress false-negative edge rejections, and couples it with an upper confidence bound intervention strategy (CSL-UCB) and a sub-graph GLR change detector (CSL-UCB-CD). This Proof Rosetta inventories and audits all six formal mathematical claims (Propositions 1–3, Lemmas 1–2, and Theorem 1); Algorithms 1 and 2 are pseudocode procedures without formal sample-complexity theorems in the manuscript.",
   "folio": {
     "short_title": "Causal Bandits Error Control",
     "featured_claim": "thm:conf_bound",
@@ -60,9 +60,9 @@
   "witness_search": "skip",
   "hosting": {
     "decision": "github",
-    "repository": "https://github.com/electronjoe/causal_bandits_error_control_proof_atlas",
+    "repository": "https://github.com/electronjoe/causal-bandits-error-control-proof-rosetta",
     "visibility": "public",
-    "site": "https://electronjoe.github.io/causal_bandits_error_control_proof_atlas/",
+    "site": "https://electronjoe.github.io/causal-bandits-error-control-proof-rosetta/",
     "lean_ci": "enabled",
     "lean_ci_level": "paranoid"
   },
